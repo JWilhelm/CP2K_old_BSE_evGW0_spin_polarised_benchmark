@@ -1,0 +1,2630 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               8
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-19 02:40:37.614
+ ***** ** ***  *** **   PROGRAM STARTED ON                              n2login5
+ **    ****   ******    PROGRAM STARTED BY                              <user>
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1183229
+  **** **  *******  **  PROGRAM STARTED IN <run_dir>
+                                           /73_rtbse_andrea/0004_evgw0_open_shel
+                                           l_bse/O2_RTRS_evgw0
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   1a5b064f96
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-18 18:25:05
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    <run_dir>/73_rtbse_and
+ CP2K|                        rea/0000_build/build
+ CP2K| Program executable     <run_dir>/73_rtbse_and
+ CP2K|                        rea/0000_build/runtime_master/cp2k.psmp
+ CP2K| Data directory path    <run_dir>/73_rtbse_and
+ CP2K|                        rea/0000_build/source/data
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name            ../BASIS_GTH_MOLOPT_AUG_for_excited_stat
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        run
+ GLOBAL| Run type                                                 RT_PROPAGATION
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                               MEDIUM
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             8
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            527666912     527666912     527666912     527666912
+ MEMORY| MemFree             292222340     292222340     292222340     292222340
+ MEMORY| Buffers               1021452       1021452       1021452       1021452
+ MEMORY| Cached               51561180      51561180      51561180      51561180
+ MEMORY| Slab                 33067188      33067188      33067188      33067188
+ MEMORY| SReclaimable         16857856      16857856      16857856      16857856
+ MEMORY| MemLikelyFree       356896328     356896328     356896328     356896328
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** Fundamental physical constants (SI units) ***
+
+ *** Literature: B. J. Mohr and B. N. Taylor,
+ ***             CODATA recommended values of the fundamental physical
+ ***             constants: 2006, Web Version 5.1
+ ***             http://physics.nist.gov/constants
+
+ Speed of light in vacuum (c) [m/s]                         2.99792458000000E+08
+ Magnetic constant or permeability of vacuum [N/A**2]       1.25663706143592E-06
+ Electric constant or permittivity of vacuum [F/m]          8.85418781762039E-12
+ Planck constant (h) [J*s]                                  6.62606896000000E-34
+ Planck constant (h-bar) [J*s]                              1.05457162825177E-34
+ Elementary charge [C]                                      1.60217648700000E-19
+ Electron mass [kg]                                         9.10938215000000E-31
+ Electron g factor [ ]                                     -2.00231930436220E+00
+ Proton mass [kg]                                           1.67262163700000E-27
+ Fine-structure constant                                    7.29735253760000E-03
+ Rydberg constant [1/m]                                     1.09737315685270E+07
+ Avogadro constant [1/mol]                                  6.02214179000000E+23
+ Boltzmann constant [J/K]                                   1.38065040000000E-23
+ Atomic mass unit (u) [kg]                                  1.66053878200000E-27
+ Bohr radius [m]                                            5.29177208590000E-11
+
+ *** Conversion factors ***
+
+ [u] -> [a.u.]                                              1.82288848426455E+03
+ [c] -> [a.u.]                                              1.37035999679000E+02
+ [Angstrom] -> [Bohr] = [a.u.]                              1.88972613288564E+00
+ [a.u.] = [Bohr] -> [Angstrom]                              5.29177208590000E-01
+ [a.u.] -> [s]                                              2.41888432650478E-17
+ [a.u.] -> [fs]                                             2.41888432650478E-02
+ [a.u.] -> [J]                                              4.35974393937059E-18
+ [a.u.] -> [N]                                              8.23872205491840E-08
+ [a.u.] -> [K]                                              3.15774647902944E+05
+ [a.u.] -> [kJ/mol]                                         2.62549961709828E+03
+ [a.u.] -> [kcal/mol]                                       6.27509468713739E+02
+ [a.u.] -> [Pa]                                             2.94210107994716E+13
+ [a.u.] -> [bar]                                            2.94210107994716E+08
+ [a.u.] -> [atm]                                            2.90362800883016E+08
+ [a.u.] -> [m/s]                                            2.18769125413964E+06
+ [a.u.] -> [Angstrom/fs]                                    2.18769125413964E+01
+ [a.u.] -> [eV]                                             2.72113838565563E+01
+ [a.u.] -> [Hz]                                             6.57968392072181E+15
+ [a.u.] -> [1/cm] (wave numbers)                            2.19474631370540E+05
+ [a.u./Bohr**2] -> [1/cm]                                   5.14048714338585E+03
+ 
+
+ CELL| Volume [angstrom^3]:                                          2744.000000
+ CELL| Vector a [angstrom]:      14.000     0.000     0.000   |a| =    14.000000
+ CELL| Vector b [angstrom]:       0.000    14.000     0.000   |b| =    14.000000
+ CELL| Vector c [angstrom]:       0.000     0.000    14.000   |c| =    14.000000
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.000000
+ CELL| Numerically orthorhombic:                                             YES
+ CELL| Periodicity                                                          NONE
+
+ CELL_REF| Volume [angstrom^3]:                                      2744.000000
+ CELL_REF| Vector a [angstrom    14.000     0.000     0.000   |a| =    14.000000
+ CELL_REF| Vector b [angstrom     0.000    14.000     0.000   |b| =    14.000000
+ CELL_REF| Vector c [angstrom     0.000     0.000    14.000   |c| =    14.000000
+ CELL_REF| Angle (b,c), alpha [degree]:                                90.000000
+ CELL_REF| Angle (a,c), beta  [degree]:                                90.000000
+ CELL_REF| Angle (a,b), gamma [degree]:                                90.000000
+ CELL_REF| Numerically orthorhombic:                                         YES
+ CELL_REF| Periodicity                                                      NONE
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+ DFT| Spin unrestricted (spin-polarized) Kohn-Sham calculation               UKS
+ DFT| Multiplicity                                                             3
+ DFT| Number of spin states                                                    2
+ DFT| Charge                                                                   0
+ DFT| Self-interaction correction (SIC)                                       NO
+ DFT| Cutoffs: density                                              1.000000E-10
+ DFT|          gradient                                             1.000000E-10
+ DFT|          tau                                                  1.000000E-10
+ DFT|          cutoff_smoothing_range                               0.000000E+00
+ DFT| XC density smoothing                                                  NONE
+ DFT| XC derivatives                                                          PW
+
+ FUNCTIONAL| PBE:
+ FUNCTIONAL| J.P.Perdew, K.Burke, M.Ernzerhof, Phys. Rev. Letter, vol. 77, n 18,
+ FUNCTIONAL|  pp. 3865-3868, (1996)sx=0.750sc=1.000{spin polarized}             
+
+
+ QS| Method:                                                                 GPW
+ QS| Density plane wave grid type                        NON-SPHERICAL FULLSPACE
+ QS| Number of grid levels:                                                    4
+ QS| Density cutoff [a.u.]:                                                250.0
+ QS| Multi grid cutoff [a.u.]: 1) grid level                               250.0
+ QS|                           2) grid level                                83.3
+ QS|                           3) grid level                                27.8
+ QS|                           4) grid level                                 9.3
+ QS| Grid level progression factor:                                          3.0
+ QS| Relative density cutoff [a.u.]:                                        25.0
+ QS| Interaction thresholds: eps_pgf_orb:                                1.0E-07
+ QS|                         eps_filter_matrix:                          0.0E+00
+ QS|                         eps_core_charge:                            1.0E-16
+ QS|                         eps_rho_gspace:                             1.0E-14
+ QS|                         eps_rho_rspace:                             1.0E-14
+ QS|                         eps_gvg_rspace:                             1.0E-07
+ QS|                         eps_ppl:                                    1.0E-02
+ QS|                         eps_ppnl:                                   1.0E-09
+
+
+ ATOMIC KIND INFORMATION
+
+  1. Atomic kind: O                                     Number of atoms:       2
+
+     Orbital Basis Set                                aug-DZVP-MOLOPT-GTH-tier-2
+
+       Number of orbital shell sets:                                           1
+       Number of orbital shells:                                               9
+       Number of primitive Cartesian functions:                                7
+       Number of Cartesian basis functions:                                   34
+       Number of spherical basis functions:                                   29
+       Norm type:                                                              2
+
+       Normalised Cartesian orbitals:
+
+                        Set   Shell   Orbital            Exponent    Coefficient
+
+                          1       1    2s                0.046761      -0.000019
+                                                         0.142977       0.015788
+                                                         0.352316       0.150829
+                                                         0.832382       0.295475
+                                                         2.048398       0.148191
+                                                         5.108150      -0.322499
+                                                        12.015955      -0.284500
+
+                          1       2    3s                0.046761       0.000658
+                                                         0.142977       0.153977
+                                                         0.352316       0.146068
+                                                         0.832382      -0.853528
+                                                         2.048398      -0.157349
+                                                         5.108150       0.644385
+                                                        12.015955       0.725625
+
+                          1       3    4s                0.046761       0.000975
+                                                         0.142977       0.055155
+                                                         0.352316       0.271784
+                                                         0.832382      -0.112397
+                                                         2.048398       0.000000
+                                                         5.108150       0.000000
+                                                        12.015955       0.000000
+
+                          1       4    3px               0.046761       0.000308
+                                                         0.142977       0.022184
+                                                         0.352316       0.116648
+                                                         0.832382       0.408839
+                                                         2.048398       0.897267
+                                                         5.108150       1.354173
+                                                        12.015955       1.192152
+                          1       4    3py               0.046761       0.000308
+                                                         0.142977       0.022184
+                                                         0.352316       0.116648
+                                                         0.832382       0.408839
+                                                         2.048398       0.897267
+                                                         5.108150       1.354173
+                                                        12.015955       1.192152
+                          1       4    3pz               0.046761       0.000308
+                                                         0.142977       0.022184
+                                                         0.352316       0.116648
+                                                         0.832382       0.408839
+                                                         2.048398       0.897267
+                                                         5.108150       1.354173
+                                                        12.015955       1.192152
+
+                          1       5    4px               0.046761       0.000981
+                                                         0.142977       0.087560
+                                                         0.352316       0.182681
+                                                         0.832382      -0.522765
+                                                         2.048398      -0.726998
+                                                         5.108150      -1.285793
+                                                        12.015955      -1.062395
+                          1       5    4py               0.046761       0.000981
+                                                         0.142977       0.087560
+                                                         0.352316       0.182681
+                                                         0.832382      -0.522765
+                                                         2.048398      -0.726998
+                                                         5.108150      -1.285793
+                                                        12.015955      -1.062395
+                          1       5    4pz               0.046761       0.000981
+                                                         0.142977       0.087560
+                                                         0.352316       0.182681
+                                                         0.832382      -0.522765
+                                                         2.048398      -0.726998
+                                                         5.108150      -1.285793
+                                                        12.015955      -1.062395
+
+                          1       6    5px               0.046761      -0.001014
+                                                         0.142977      -0.074127
+                                                         0.352316      -0.156117
+                                                         0.832382      -0.072298
+                                                         2.048398       0.000000
+                                                         5.108150       0.000000
+                                                        12.015955       0.000000
+                          1       6    5py               0.046761      -0.001014
+                                                         0.142977      -0.074127
+                                                         0.352316      -0.156117
+                                                         0.832382      -0.072298
+                                                         2.048398       0.000000
+                                                         5.108150       0.000000
+                                                        12.015955       0.000000
+                          1       6    5pz               0.046761      -0.001014
+                                                         0.142977      -0.074127
+                                                         0.352316      -0.156117
+                                                         0.832382      -0.072298
+                                                         2.048398       0.000000
+                                                         5.108150       0.000000
+                                                        12.015955       0.000000
+
+                          1       7    4dx2              0.046761      -0.000027
+                                                         0.142977       0.010377
+                                                         0.352316       0.048604
+                                                         0.832382       0.756335
+                                                         2.048398       0.999334
+                                                         5.108150       1.160466
+                                                        12.015955       1.125952
+                          1       7    4dxy              0.046761      -0.000046
+                                                         0.142977       0.017974
+                                                         0.352316       0.084185
+                                                         0.832382       1.310011
+                                                         2.048398       1.730897
+                                                         5.108150       2.009986
+                                                        12.015955       1.950206
+                          1       7    4dxz              0.046761      -0.000046
+                                                         0.142977       0.017974
+                                                         0.352316       0.084185
+                                                         0.832382       1.310011
+                                                         2.048398       1.730897
+                                                         5.108150       2.009986
+                                                        12.015955       1.950206
+                          1       7    4dy2              0.046761      -0.000027
+                                                         0.142977       0.010377
+                                                         0.352316       0.048604
+                                                         0.832382       0.756335
+                                                         2.048398       0.999334
+                                                         5.108150       1.160466
+                                                        12.015955       1.125952
+                          1       7    4dyz              0.046761      -0.000046
+                                                         0.142977       0.017974
+                                                         0.352316       0.084185
+                                                         0.832382       1.310011
+                                                         2.048398       1.730897
+                                                         5.108150       2.009986
+                                                        12.015955       1.950206
+                          1       7    4dz2              0.046761      -0.000027
+                                                         0.142977       0.010377
+                                                         0.352316       0.048604
+                                                         0.832382       0.756335
+                                                         2.048398       0.999334
+                                                         5.108150       1.160466
+                                                        12.015955       1.125952
+
+                          1       8    5dx2              0.046761       0.000085
+                                                         0.142977       0.007922
+                                                         0.352316       0.062452
+                                                         0.832382       0.850672
+                                                         2.048398       0.239245
+                                                         5.108150       0.360174
+                                                        12.015955       0.000000
+                          1       8    5dxy              0.046761       0.000147
+                                                         0.142977       0.013721
+                                                         0.352316       0.108170
+                                                         0.832382       1.473408
+                                                         2.048398       0.414385
+                                                         5.108150       0.623840
+                                                        12.015955       0.000000
+                          1       8    5dxz              0.046761       0.000147
+                                                         0.142977       0.013721
+                                                         0.352316       0.108170
+                                                         0.832382       1.473408
+                                                         2.048398       0.414385
+                                                         5.108150       0.623840
+                                                        12.015955       0.000000
+                          1       8    5dy2              0.046761       0.000085
+                                                         0.142977       0.007922
+                                                         0.352316       0.062452
+                                                         0.832382       0.850672
+                                                         2.048398       0.239245
+                                                         5.108150       0.360174
+                                                        12.015955       0.000000
+                          1       8    5dyz              0.046761       0.000147
+                                                         0.142977       0.013721
+                                                         0.352316       0.108170
+                                                         0.832382       1.473408
+                                                         2.048398       0.414385
+                                                         5.108150       0.623840
+                                                        12.015955       0.000000
+                          1       8    5dz2              0.046761       0.000085
+                                                         0.142977       0.007922
+                                                         0.352316       0.062452
+                                                         0.832382       0.850672
+                                                         2.048398       0.239245
+                                                         5.108150       0.360174
+                                                        12.015955       0.000000
+
+                          1       9    5fx3              0.046761       0.000473
+                                                         0.142977       0.000076
+                                                         0.352316      -0.041696
+                                                         0.832382       0.670740
+                                                         2.048398      -9.302830
+                                                         5.108150       0.000000
+                                                        12.015955       0.000000
+                          1       9    5fx2y             0.046761       0.001058
+                                                         0.142977       0.000171
+                                                         0.352316      -0.093234
+                                                         0.832382       1.499820
+                                                         2.048398     -20.801761
+                                                         5.108150       0.000000
+                                                        12.015955       0.000000
+                          1       9    5fx2z             0.046761       0.001058
+                                                         0.142977       0.000171
+                                                         0.352316      -0.093234
+                                                         0.832382       1.499820
+                                                         2.048398     -20.801761
+                                                         5.108150       0.000000
+                                                        12.015955       0.000000
+                          1       9    5fxy2             0.046761       0.001058
+                                                         0.142977       0.000171
+                                                         0.352316      -0.093234
+                                                         0.832382       1.499820
+                                                         2.048398     -20.801761
+                                                         5.108150       0.000000
+                                                        12.015955       0.000000
+                          1       9    5fxyz             0.046761       0.001832
+                                                         0.142977       0.000296
+                                                         0.352316      -0.161486
+                                                         0.832382       2.597765
+                                                         2.048398     -36.029706
+                                                         5.108150       0.000000
+                                                        12.015955       0.000000
+                          1       9    5fxz2             0.046761       0.001058
+                                                         0.142977       0.000171
+                                                         0.352316      -0.093234
+                                                         0.832382       1.499820
+                                                         2.048398     -20.801761
+                                                         5.108150       0.000000
+                                                        12.015955       0.000000
+                          1       9    5fy3              0.046761       0.000473
+                                                         0.142977       0.000076
+                                                         0.352316      -0.041696
+                                                         0.832382       0.670740
+                                                         2.048398      -9.302830
+                                                         5.108150       0.000000
+                                                        12.015955       0.000000
+                          1       9    5fy2z             0.046761       0.001058
+                                                         0.142977       0.000171
+                                                         0.352316      -0.093234
+                                                         0.832382       1.499820
+                                                         2.048398     -20.801761
+                                                         5.108150       0.000000
+                                                        12.015955       0.000000
+                          1       9    5fyz2             0.046761       0.001058
+                                                         0.142977       0.000171
+                                                         0.352316      -0.093234
+                                                         0.832382       1.499820
+                                                         2.048398     -20.801761
+                                                         5.108150       0.000000
+                                                        12.015955       0.000000
+                          1       9    5fz3              0.046761       0.000473
+                                                         0.142977       0.000076
+                                                         0.352316      -0.041696
+                                                         0.832382       0.670740
+                                                         2.048398      -9.302830
+                                                         5.108150       0.000000
+                                                        12.015955       0.000000
+
+     RI Auxiliary Basis Set             RI_aug-DZVP-MOLOPT-GTH-tier-2_N_RI_098_s
+
+       Number of orbital shell sets:                                          24
+       Number of orbital shells:                                              24
+       Number of primitive Cartesian functions:                               24
+       Number of Cartesian basis functions:                                  131
+       Number of spherical basis functions:                                   98
+       Norm type:                                                              2
+
+       Normalised Cartesian orbitals:
+
+                        Set   Shell   Orbital            Exponent    Coefficient
+
+                          1       1    1s                0.117610       0.143134
+
+                          2       1    2s                0.278816       0.273463
+
+                          3       1    3s                0.664255       0.524398
+
+                          4       1    4s                1.566729       0.998058
+
+                          5       1    5s                3.510780       1.827944
+
+                          6       1    6s                8.310345       3.488385
+
+                          7       1    7s               19.871165       6.707761
+
+                          8       1    8px               0.121600       0.102354
+                          8       1    8py               0.121600       0.102354
+                          8       1    8pz               0.121600       0.102354
+
+                          9       1    9px               0.366798       0.406887
+                          9       1    9py               0.366798       0.406887
+                          9       1    9pz               0.366798       0.406887
+
+                         10       1   10px               0.982177       1.393726
+                         10       1   10py               0.982177       1.393726
+                         10       1   10pz               0.982177       1.393726
+
+                         11       1   11px               2.232943       3.890784
+                         11       1   11py               2.232943       3.890784
+                         11       1   11pz               2.232943       3.890784
+
+                         12       1   12px               6.453081      14.660508
+                         12       1   12py               6.453081      14.660508
+                         12       1   12pz               6.453081      14.660508
+
+                         13       1   13px              19.614875      58.839913
+                         13       1   13py              19.614875      58.839913
+                         13       1   13pz              19.614875      58.839913
+
+                         14       1   14dx2              0.158117       0.065256
+                         14       1   14dxy              0.158117       0.113027
+                         14       1   14dxz              0.158117       0.113027
+                         14       1   14dy2              0.158117       0.065256
+                         14       1   14dyz              0.158117       0.113027
+                         14       1   14dz2              0.158117       0.065256
+
+                         15       1   15dx2              0.414418       0.352311
+                         15       1   15dxy              0.414418       0.610221
+                         15       1   15dxz              0.414418       0.610221
+                         15       1   15dy2              0.414418       0.352311
+                         15       1   15dyz              0.414418       0.610221
+                         15       1   15dz2              0.414418       0.352311
+
+                         16       1   16dx2              1.085590       1.900311
+                         16       1   16dxy              1.085590       3.291435
+                         16       1   16dxz              1.085590       3.291435
+                         16       1   16dy2              1.085590       1.900311
+                         16       1   16dyz              1.085590       3.291435
+                         16       1   16dz2              1.085590       1.900311
+
+                         17       1   17dx2              2.816322      10.077518
+                         17       1   17dxy              2.816322      17.454773
+                         17       1   17dxz              2.816322      17.454773
+                         17       1   17dy2              2.816322      10.077518
+                         17       1   17dyz              2.816322      17.454773
+                         17       1   17dz2              2.816322      10.077518
+
+                         18       1   18dx2              7.373119      54.299915
+                         18       1   18dxy              7.373119      94.050212
+                         18       1   18dxz              7.373119      94.050212
+                         18       1   18dy2              7.373119      54.299915
+                         18       1   18dyz              7.373119      94.050212
+                         18       1   18dz2              7.373119      54.299915
+
+                         19       1   19fx3              0.144969       0.019091
+                         19       1   19fx2y             0.144969       0.042688
+                         19       1   19fx2z             0.144969       0.042688
+                         19       1   19fxy2             0.144969       0.042688
+                         19       1   19fxyz             0.144969       0.073938
+                         19       1   19fxz2             0.144969       0.042688
+                         19       1   19fy3              0.144969       0.019091
+                         19       1   19fy2z             0.144969       0.042688
+                         19       1   19fyz2             0.144969       0.042688
+                         19       1   19fz3              0.144969       0.019091
+
+                         20       1   20fx3              1.061961       1.685383
+                         20       1   20fx2y             1.061961       3.768631
+                         20       1   20fx2z             1.061961       3.768631
+                         20       1   20fxy2             1.061961       3.768631
+                         20       1   20fxyz             1.061961       6.527460
+                         20       1   20fxz2             1.061961       3.768631
+                         20       1   20fy3              1.061961       1.685383
+                         20       1   20fy2z             1.061961       3.768631
+                         20       1   20fyz2             1.061961       3.768631
+                         20       1   20fz3              1.061961       1.685383
+
+                         21       1   21fx3              3.277096      21.271842
+                         21       1   21fx2y             3.277096      47.565285
+                         21       1   21fx2z             3.277096      47.565285
+                         21       1   21fxy2             3.277096      47.565285
+                         21       1   21fxyz             3.277096      82.385490
+                         21       1   21fxz2             3.277096      47.565285
+                         21       1   21fy3              3.277096      21.271842
+                         21       1   21fy2z             3.277096      47.565285
+                         21       1   21fyz2             3.277096      47.565285
+                         21       1   21fz3              3.277096      21.271842
+
+                         22       1   22fx3             10.721671     306.228057
+                         22       1   22fx2y            10.721671     684.746751
+                         22       1   22fx2z            10.721671     684.746751
+                         22       1   22fxy2            10.721671     684.746751
+                         22       1   22fxyz            10.721671    1186.016164
+                         22       1   22fxz2            10.721671     684.746751
+                         22       1   22fy3             10.721671     306.228057
+                         22       1   22fy2z            10.721671     684.746751
+                         22       1   22fyz2            10.721671     684.746751
+                         22       1   22fz3             10.721671     306.228057
+
+                         23       1   23gx4              3.859376      45.641248
+                         23       1   23gx3y             3.859376     120.755392
+                         23       1   23gx3z             3.859376     120.755392
+                         23       1   23gx2y2            3.859376     155.894541
+                         23       1   23gx2yz            3.859376     270.017265
+                         23       1   23gx2z2            3.859376     155.894541
+                         23       1   23gxy3             3.859376     120.755392
+                         23       1   23gxy2z            3.859376     270.017265
+                         23       1   23gxyz2            3.859376     270.017265
+                         23       1   23gxz3             3.859376     120.755392
+                         23       1   23gy4              3.859376      45.641248
+                         23       1   23gy3z             3.859376     120.755392
+                         23       1   23gy2z2            3.859376     155.894541
+                         23       1   23gyz3             3.859376     120.755392
+                         23       1   23gz4              3.859376      45.641248
+
+                         24       1   24hx5              7.509412     520.071963
+                         24       1   24hx4y             7.509412    1560.215889
+                         24       1   24hx4z             7.509412    1560.215889
+                         24       1   24hx3y2            7.509412    2383.269138
+                         24       1   24hx3yz            7.509412    4127.943235
+                         24       1   24hx3z2            7.509412    2383.269138
+                         24       1   24hx2y3            7.509412    2383.269138
+                         24       1   24hx2y2z           7.509412    5329.151801
+                         24       1   24hx2yz2           7.509412    5329.151801
+                         24       1   24hx2z3            7.509412    2383.269138
+                         24       1   24hxy4             7.509412    1560.215889
+                         24       1   24hxy3z            7.509412    4127.943235
+                         24       1   24hxy2z2           7.509412    5329.151801
+                         24       1   24hxyz3            7.509412    4127.943235
+                         24       1   24hxz4             7.509412    1560.215889
+                         24       1   24hy5              7.509412     520.071963
+                         24       1   24hy4z             7.509412    1560.215889
+                         24       1   24hy3z2            7.509412    2383.269138
+                         24       1   24hy2z3            7.509412    2383.269138
+                         24       1   24hyz4             7.509412    1560.215889
+                         24       1   24hz5              7.509412     520.071963
+
+       Atomic covalent radius [Angstrom]:                                  0.730
+
+       Atomic van der Waals radius [Angstrom]:                             1.520
+
+     GTH Potential information for                                    GTH-PBE-q6
+
+       Description:                       Goedecker-Teter-Hutter pseudopotential
+                                           Goedecker et al., PRB 54, 1703 (1996)
+                                          Hartwigsen et al., PRB 58, 3641 (1998)
+                                                      Krack, TCA 114, 145 (2005)
+
+       Gaussian exponent of the core charge distribution:               8.360253
+       Electronic configuration (s p d ...):                               2   4
+
+       Parameters of the local part of the GTH pseudopotential:
+
+                          rloc        C1          C2          C3          C4
+                        0.244554  -16.667215    2.487311
+
+       Parameters of the non-local part of the GTH pseudopotential:
+
+                   l      r(l)      h(i,j,l)
+
+                   0    0.220956   18.337458
+                   1    0.211332
+
+
+ MOLECULE KIND INFORMATION
+
+
+ All atoms are their own molecule, skipping detailed information
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   1
+                             - Atoms:                                          2
+                             - Shell sets:                                     2
+                             - Shells:                                        18
+                             - Primitive Cartesian functions:                 14
+                             - Cartesian basis functions:                     68
+                             - Spherical basis functions:                     58
+
+  Maximum angular momentum of- Orbital basis functions:                        3
+                             - Local part of the GTH pseudopotential:          2
+                             - Non-local part of the GTH pseudopotential:      0
+
+
+ MODULE QUICKSTEP: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 O     8      7.000000      7.000000      6.396250   6.0000  15.9994
+      2    1 O     8      7.000000      7.000000      7.603750   6.0000  15.9994
+
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             300
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-08
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        added MOs                                        51   53
+                        --------------------------------------------------------
+                        Mixing method:                            BROYDEN_MIXING
+                                                charge density mixing in g-space
+                        --------------------------------------------------------
+                        No outer SCF
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Grid distributed over                                     8 processors
+ PW_GRID| Real space group dimensions                                     8    1
+ PW_GRID| the grid is blocked:                                                NO
+ PW_GRID| Cutoff [a.u.]                                                    500.0
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1           -135     134                Points:         270
+ PW_GRID|   Bounds   2           -135     134                Points:         270
+ PW_GRID|   Bounds   3           -135     134                Points:         270
+ PW_GRID| Volume element (a.u.^3)  0.9408E-03     Volume (a.u.^3)     18517.4301
+ PW_GRID| Grid span                                                    FULLSPACE
+ PW_GRID|   Distribution                         Average         Max         Min
+ PW_GRID|   G-Vectors                          2460375.0     2460510     2460240
+ PW_GRID|   G-Rays                                9112.5        9113        9112
+ PW_GRID|   Real Space Points                  2460375.0     2478600     2405700
+
+ PW_GRID| Information for grid number                                          2
+ PW_GRID| Number of the reference grid                                         1
+ PW_GRID| Grid distributed over                                     8 processors
+ PW_GRID| Real space group dimensions                                     8    1
+ PW_GRID| the grid is blocked:                                                NO
+ PW_GRID| Cutoff [a.u.]                                                    250.0
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1            -96      95                Points:         192
+ PW_GRID|   Bounds   2            -96      95                Points:         192
+ PW_GRID|   Bounds   3            -96      95                Points:         192
+ PW_GRID| Volume element (a.u.^3)  0.2616E-02     Volume (a.u.^3)     18517.4301
+ PW_GRID| Grid span                                                    FULLSPACE
+ PW_GRID|   Distribution                         Average         Max         Min
+ PW_GRID|   G-Vectors                           884736.0      884928      884544
+ PW_GRID|   G-Rays                                4608.0        4609        4607
+ PW_GRID|   Real Space Points                   884736.0      884736      884736
+
+ PW_GRID| Information for grid number                                          3
+ PW_GRID| Number of the reference grid                                         2
+ PW_GRID| Grid distributed over                                     8 processors
+ PW_GRID| Real space group dimensions                                     8    1
+ PW_GRID| the grid is blocked:                                                NO
+ PW_GRID| Cutoff [a.u.]                                                     83.3
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1            -60      59                Points:         120
+ PW_GRID|   Bounds   2            -60      59                Points:         120
+ PW_GRID|   Bounds   3            -60      59                Points:         120
+ PW_GRID| Volume element (a.u.^3)  0.1072E-01     Volume (a.u.^3)     18517.4301
+ PW_GRID| Grid span                                                    FULLSPACE
+ PW_GRID|   Distribution                         Average         Max         Min
+ PW_GRID|   G-Vectors                           216000.0      216360      215760
+ PW_GRID|   G-Rays                                1800.0        1803        1798
+ PW_GRID|   Real Space Points                   216000.0      216000      216000
+
+ PW_GRID| Information for grid number                                          4
+ PW_GRID| Number of the reference grid                                         2
+ PW_GRID| Grid distributed over                                     8 processors
+ PW_GRID| Real space group dimensions                                     8    1
+ PW_GRID| the grid is blocked:                                                NO
+ PW_GRID| Cutoff [a.u.]                                                     27.8
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1            -32      31                Points:          64
+ PW_GRID|   Bounds   2            -32      31                Points:          64
+ PW_GRID|   Bounds   3            -32      31                Points:          64
+ PW_GRID| Volume element (a.u.^3)  0.7064E-01     Volume (a.u.^3)     18517.4301
+ PW_GRID| Grid span                                                    FULLSPACE
+ PW_GRID|   Distribution                         Average         Max         Min
+ PW_GRID|   G-Vectors                            32768.0       32832       32704
+ PW_GRID|   G-Rays                                 512.0         513         511
+ PW_GRID|   Real Space Points                    32768.0       32768       32768
+
+ PW_GRID| Information for grid number                                          5
+ PW_GRID| Number of the reference grid                                         2
+ PW_GRID| Grid distributed over                                     8 processors
+ PW_GRID| Real space group dimensions                                     8    1
+ PW_GRID| the grid is blocked:                                                NO
+ PW_GRID| Cutoff [a.u.]                                                      9.3
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1            -20      19                Points:          40
+ PW_GRID|   Bounds   2            -20      19                Points:          40
+ PW_GRID|   Bounds   3            -20      19                Points:          40
+ PW_GRID| Volume element (a.u.^3)  0.2893         Volume (a.u.^3)     18517.4301
+ PW_GRID| Grid span                                                    FULLSPACE
+ PW_GRID|   Distribution                         Average         Max         Min
+ PW_GRID|   G-Vectors                             8000.0        8120        7920
+ PW_GRID|   G-Rays                                 200.0         203         198
+ PW_GRID|   Real Space Points                     8000.0        8000        8000
+
+ POISSON| Solver                                          Martyna-Tuckerman (MT)
+ POISSON| MT| Alpha                                                        7.000
+ POISSON| MT| Relative cutoff                                                2.0
+ POISSON| Periodicity                                                       NONE
+
+ RS_GRID| Information for grid number                                          2
+ RS_GRID|   Bounds   1            -96      95                Points:         192
+ RS_GRID|   Bounds   2            -96      95                Points:         192
+ RS_GRID|   Bounds   3            -96      95                Points:         192
+ RS_GRID| Real space distribution over                                  8 groups
+ RS_GRID| Real space distribution along direction                              3
+ RS_GRID| Border size                                                         25
+ RS_GRID|   Distribution                         Average         Max         Min
+ RS_GRID|   Planes                                  74.0          74          74
+
+ RS_GRID| Information for grid number                                          3
+ RS_GRID|   Bounds   1            -60      59                Points:         120
+ RS_GRID|   Bounds   2            -60      59                Points:         120
+ RS_GRID|   Bounds   3            -60      59                Points:         120
+ RS_GRID| Real space fully replicated
+ RS_GRID| Group size                                                           1
+
+ RS_GRID| Information for grid number                                          4
+ RS_GRID|   Bounds   1            -32      31                Points:          64
+ RS_GRID|   Bounds   2            -32      31                Points:          64
+ RS_GRID|   Bounds   3            -32      31                Points:          64
+ RS_GRID| Real space fully replicated
+ RS_GRID| Group size                                                           1
+
+ RS_GRID| Information for grid number                                          5
+ RS_GRID|   Bounds   1            -20      19                Points:          40
+ RS_GRID|   Bounds   2            -20      19                Points:          40
+ RS_GRID|   Bounds   3            -20      19                Points:          40
+ RS_GRID| Real space fully replicated
+ RS_GRID| Group size                                                           1
+
+  HFX_INFO| Replica ID:                                                        1
+  HFX_INFO| FRACTION:                                               0.2500000000
+  HFX_INFO| Interaction Potential:                                       COULOMB
+  HFX_INFO| EPS_SCHWARZ:                                                 1.0E-10
+  HFX_INFO| EPS_SCHWARZ_FORCES                                           1.0E-08
+  HFX_INFO| EPS_STORAGE_SCALING:                                         1.0E+00
+  HFX_INFO| NBINS:                                                            64
+  HFX_INFO| BLOCK_SIZE:                                                        1
+  HFX_INFO| Number of periodic shells considered:                           NONE
+  HFX_INFO| Number of periodic cells considered:                            NONE
+
+
+ *** WARNING in emd/rt_bse_linearized.F:173 :: Linearized RT-BSE is under ***
+ *** active development. Make sure you understand the method and validate ***
+ *** results before using it for production calculations.                 ***
+
+
+ Extrapolation method: initial_guess
+
+ Atomic guess: The first density matrix is obtained in terms of atomic orbitals
+               and electronic configurations assigned to each atomic kind
+
+ Guess for atomic kind: O
+
+ Electronic structure
+    Total number of core electrons                                          2.00
+    Total number of valence electrons                                       6.00
+    Total number of electrons                                               8.00
+    Multiplicity                                                   not specified
+    S   [  2.00] 2.00
+    P      4.00
+
+
+ *******************************************************************************
+                  Iteration          Convergence                     Energy [au]
+ *******************************************************************************
+                          1        0.716462                     -15.573791315169
+                          2        0.655847                     -15.574791983298
+                          3        0.744506E-02                 -15.657140633094
+                          4        0.102725E-02                 -15.657152659456
+                          5        0.869443E-05                 -15.657152869211
+                          6        0.328746E-07                 -15.657152869223
+
+ Energy components [Hartree]           Total Energy ::          -15.657152869223
+                                        Band Energy ::           -2.998158438340
+                                     Kinetic Energy ::           11.769489002295
+                                   Potential Energy ::          -27.426641871518
+                                      Virial (-V/T) ::            2.330317133239
+                                        Core Energy ::          -26.142909572364
+                                          XC Energy ::           -3.154692828257
+                                     Coulomb Energy ::           13.640449531398
+                       Total Pseudopotential Energy ::          -37.947545462578
+                       Local Pseudopotential Energy ::          -39.263559414138
+                    Nonlocal Pseudopotential Energy ::            1.316013951559
+                                        Confinement ::            0.351468879191
+
+ Orbital energies  State     L     Occupation   Energy[a.u.]          Energy[eV]
+
+                       1     0          2.000      -0.864254          -23.517558
+
+                       1     1          4.000      -0.317412           -8.637231
+
+
+ Total Electron Density at R=0:                                         0.000249
+
+ Spin 1
+ Re-scaling the density matrix to get the right number of electrons for spin 1
+                  # Electrons              Trace(P)               Scaling factor
+                            7                 6.000                        1.167
+
+ Spin 2
+ Re-scaling the density matrix to get the right number of electrons for spin 2
+                  # Electrons              Trace(P)               Scaling factor
+                            5                 6.000                        0.833
+
+ Spin 1
+
+ Number of electrons:                                                          7
+ Number of occupied orbitals:                                                  7
+ Number of molecular orbitals:                                                58
+
+ Spin 2
+
+ Number of electrons:                                                          5
+ Number of occupied orbitals:                                                  5
+ Number of molecular orbitals:                                                58
+
+ Number of orbital functions:                                                 58
+ Number of independent orbital functions:                                     58
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+
+  HFX_MEM_INFO| Est. max. program size before HFX [MiB]:                    1242
+  HFX_MEM_INFO| Number of cart. primitive ERI's calculated:           2301920000
+  HFX_MEM_INFO| Number of sph. ERI's calculated:                         4243686
+  HFX_MEM_INFO| Number of sph. ERI's stored in-core:                     4243686
+  HFX_MEM_INFO| Number of sph. ERI's stored on disk:                           0
+  HFX_MEM_INFO| Number of sph. ERI's calculated on the fly:                    0
+  HFX_MEM_INFO| Total memory consumption ERI's RAM [MiB]:                     11
+  HFX_MEM_INFO| Whereof max-vals [MiB]:                                        1
+  HFX_MEM_INFO| Total compression factor ERI's RAM:                         2.98
+  HFX_MEM_INFO| Total memory consumption ERI's disk [MiB]:                     0
+  HFX_MEM_INFO| Total compression factor ERI's disk:                        0.00
+  HFX_MEM_INFO| Size of density/Fock matrix [MiB]:                             0
+  HFX_MEM_INFO| Size of buffers [MiB]:                                         5
+  HFX_MEM_INFO| Est. max. program size after HFX  [MiB]:                    1244
+
+     1 NoMix/Diag. 0.20E+00    9.8     0.39543516       -31.9387083620 -3.19E+01
+     2 Broy./Diag. 0.20E+00    3.1     0.02879860       -31.5358334082  4.03E-01
+     3 Broy./Diag. 0.20E+00    3.1     0.12771626       -31.8254926077 -2.90E-01
+     4 Broy./Diag. 0.20E+00    3.2     0.00512631       -32.1506526462 -3.25E-01
+     5 Broy./Diag. 0.20E+00    3.5     0.09209661       -31.7152475543  4.35E-01
+     6 Broy./Diag. 0.20E+00    4.0     0.05371993       -31.7242084912 -8.96E-03
+     7 Broy./Diag. 0.20E+00    3.8     0.01194235       -31.9477345801 -2.24E-01
+     8 Broy./Diag. 0.20E+00    3.2     0.01444300       -31.9204644054  2.73E-02
+     9 Broy./Diag. 0.20E+00    3.2     0.00067341       -31.8767213546  4.37E-02
+    10 Broy./Diag. 0.20E+00    3.7     0.00418273       -31.8968762010 -2.02E-02
+    11 Broy./Diag. 0.20E+00    2.8     0.00024723       -31.9091862758 -1.23E-02
+    12 Broy./Diag. 0.20E+00    3.9     0.00170713       -31.9009371567  8.25E-03
+    13 Broy./Diag. 0.20E+00    3.5     0.00060597       -31.8991037393  1.83E-03
+    14 Broy./Diag. 0.20E+00    3.7     0.00032514       -31.9026813317 -3.58E-03
+    15 Broy./Diag. 0.20E+00    2.9     0.00013001       -31.9045213306 -1.84E-03
+    16 Broy./Diag. 0.20E+00    3.5     0.00011036       -31.9055608423 -1.04E-03
+    17 Broy./Diag. 0.20E+00    3.6     0.00005258       -31.9058922058 -3.31E-04
+    18 Broy./Diag. 0.20E+00    3.3     0.00010266       -31.9054306535  4.62E-04
+    19 Broy./Diag. 0.20E+00    4.0     0.00001573       -31.9052403411  1.90E-04
+    20 Broy./Diag. 0.20E+00    3.2     0.00004297       -31.9055649393 -3.25E-04
+    21 Broy./Diag. 0.20E+00    3.3     0.00002149       -31.9056343956 -6.95E-05
+    22 Broy./Diag. 0.20E+00    3.6     0.00000896       -31.9055311687  1.03E-04
+    23 Broy./Diag. 0.20E+00    3.3     0.00000646       -31.9055132142  1.80E-05
+    24 Broy./Diag. 0.20E+00    3.0     0.00000335       -31.9054996816  1.35E-05
+    25 Broy./Diag. 0.20E+00    4.1     0.00000309       -31.9054974913  2.19E-06
+    26 Broy./Diag. 0.20E+00    4.0     0.00000327       -31.9055207304 -2.32E-05
+    27 Broy./Diag. 0.20E+00    3.1     0.00000363       -31.9055219481 -1.22E-06
+    28 Broy./Diag. 0.20E+00    3.3     0.00000065       -31.9055114938  1.05E-05
+    29 Broy./Diag. 0.20E+00    3.1     0.00000031       -31.9055111944  2.99E-07
+    30 Broy./Diag. 0.20E+00    3.0     0.00000083       -31.9055091739  2.02E-06
+    31 Broy./Diag. 0.20E+00    3.4     0.00000022       -31.9055082676  9.06E-07
+    32 Broy./Diag. 0.20E+00    3.7     0.00000111       -31.9055133103 -5.04E-06
+    33 Broy./Diag. 0.20E+00    3.0     0.00000070       -31.9055133185 -8.18E-09
+    34 Broy./Diag. 0.20E+00    2.9     0.00000011       -31.9055117082  1.61E-06
+    35 Broy./Diag. 0.20E+00    3.0     0.00000016       -31.9055126476 -9.39E-07
+    36 Broy./Diag. 0.20E+00    3.3     0.00000016       -31.9055124467  2.01E-07
+    37 Broy./Diag. 0.20E+00    3.3     0.00000001       -31.9055119923  4.54E-07
+    38 Broy./Diag. 0.20E+00    3.5     0.00000006       -31.9055122422 -2.50E-07
+    39 Broy./Diag. 0.20E+00    3.1     0.00000003       -31.9055122629 -2.07E-08
+    40 Broy./Diag. 0.20E+00    2.8     2.9672E-09       -31.9055121342  1.29E-07
+
+  *** SCF run converged in    40 steps ***
+
+
+  Electronic density on regular grids:        -11.9999999998        0.0000000002
+  Core density on regular grids:               12.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000002
+  Total charge density g-space grids:           0.0000000002
+
+  Overlap energy of the core charge distribution:               0.00000000065860
+  Self energy of the core charge distribution:                -83.05241415799775
+  Core Hamiltonian energy:                                     23.37866478388733
+  Hartree energy:                                              34.60859836106648
+  Exchange-correlation energy:                                 -5.26088136844052
+  Hartree-Fock Exchange energy:                                -1.57947975341098
+
+  Total energy:                                               -31.90551213423684
+
+  Integrated spin density:                                          1.9999999999
+  Integrated absolute spin density:                                 2.0700328603
+  Ideal and single determinant S**2 :                    2.000000       2.011881
+
+ !-----------------------------------------------------------------------------!
+                     Mulliken Population Analysis
+
+ #  Atom  Element  Kind  Atomic population (alpha,beta) Net charge  Spin moment
+       1     O        1         3.500000     2.500000     0.000000     1.000000
+       2     O        1         3.500000     2.500000    -0.000000     1.000000
+ # Total charge and spin        7.000000     5.000000     0.000000     2.000000
+
+ !-----------------------------------------------------------------------------!
+
+ !-----------------------------------------------------------------------------!
+                           Hirshfeld Charges
+
+  #Atom  Element  Kind  Ref Charge     Population       Spin moment  Net charge
+      1       O      1       6.000    3.500   2.500            1.000      0.001
+      2       O      1       6.000    3.500   2.500            1.000      0.001
+
+  Total Charge                                                            0.001
+ !-----------------------------------------------------------------------------!
+  
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          BANDSTRUCTURE CALCULATION                          -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+  
+ Number of occupied bands, alpha and beta                              7       5
+ Number of unoccupied bands, alpha and beta                           51      53
+ Number of Gaussian basis functions for MOs                                   58
+
+ *** WARNING in bandstructure/gw_utils.F:673 :: evGW0 in the RI-RS GW code ***
+ *** is experimental. The quasiparticle energies of the previous cycle are ***
+ *** fed back into the Green's function, so the error of the analytic      ***
+ *** continuation propagates and accumulates over the cycles instead of    ***
+ *** affecting one state only, as it does in G0W0. In tests on small       ***
+ *** molecules the resulting deviation stayed below 100 meV, but this has  ***
+ *** not been established in general. Use at your own risk and check the   ***
+ *** convergence of the reported states.                                   ***
+
+  
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GW CALCULATION                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+  
+ Input: Number of time/freq. points                                           20
+ Input: ω_max for fitting Σ(iω) (eV)                                        10.0
+ Input: Analytic continuation                                         NEVANLINNA
+ Input: Filter threshold for sparse tensor operations                    1.0E-08
+ Input: Apply Hedin shift                                                      F
+ Detected: Available memory per MPI process                              36.6 GB
+ 
+ Input: RI-RS Tikhonov regularization                                   1.00E-08
+ Input: GW flavour                                                         evGW0
+ 
+ Input: AUTO_RI basis optimization activated:                                  T
+ Input: AUTO_RI number of RI functions per AO function:                      3.0
+ Input: AUTO_RI window below HOMO (RT-BSE):                            1000.0 eV
+ Input: AUTO_RI window above LUMO (RT-BSE):                            1000.0 eV
+ Input: Maximum number of evGW0 cycles                                        20
+ Input: evGW0 convergence threshold                                   0.00136 eV
+ 
+ Cutoff radius for the truncated Coulomb operator in RI metric:            3.0 Å
+ Regularization parameter of minimax grids                               1.0E-06
+ SVD cutoff of minimax weights for Σ(iτ) -> Σ(iω)                        1.0E-10
+ AUTO_RI| Requested number of RI functions:                                  174
+ AUTO_RI| Functions in the reference RI pool:                                196
+ 
+ AUTO_RI| Number of automatic RI functions for χ, ε, W:                      174
+ AUTO_RI| Total RI basis optimization time:                                0.6 s
+ 
+ AUTO_RI| RT-BSE follows: the RI basis is also optimized for the products
+ AUTO_RI| ψ_a(r) ψ_b(r) of two empty orbitals a, b (BSE screened exchange) up to
+ AUTO_RI| ε_LUMO + window above LUMO, see "Input: AUTO_RI window above LUMO".
+ AUTO_RI| RI basis and GW energies can differ slightly from a GW-only run.
+
+ *** HINT in bandstructure/gw_utils.F:3866 :: Open-shell GW uses one    ***
+ *** time-frequency grid spanning [min gap, max span] across both spin  ***
+ *** channels; raise NUM_TIME_FREQ_POINTS if QP convergence is marginal ***
+ *** for strongly spin-asymmetric systems.                              ***
+
+ 
+ Min. SCF eigval diff. (eV)                                                10.13
+ Max. SCF eigval diff. (eV)                                               286.50
+ E-Range for minimax grid                                                  28.27
+ Max. energy of the fit Σ(iτ) -> Σ(iω) (eV)                               572.99
+ Number of Padé parameters for analytic continuation:                          3
+ 
+ RI-RS basis radii (Å):
+     Kind  Elem     r_AO (Å)     r_RI (Å)
+        1    O        10.5030        6.6226
+ 
+ Total grid points used for RI-RS:                                           672
+ 
+ RI-RS grid row-blocks of ϕ_μ(r_l)                                            22
+ RI-RS grid points per block (max)                                            32
+ Percentage of non-zero matrix elements in ϕ_μ(r_l)                     100.00 %
+ 
+ Started computing Z_lP
+ Per-kind maximum RI-RS sphere cutoff (Å):
+   Kind   cutoff (Å)
+     O         9.6226
+ 
+ RI-RS fitting memory estimate per MPI process:
+   Available memory per process (system)                                44.16 GB
+   Required for Z_lP fit (D_ll'+phi+RHS, single-rank bound)              0.00 GB
+   Largest fitting-grid number of grid points:                               672
+   Largest dense D_ll' matrix:                                           0.00 GB
+ 
+ Computed Z_lP (MPI rank 0) for atom          1 /  1,    Execution time    0.1 s
+ Computed Z_lP (all MPI ranks) for all atoms,            Execution time    0.2 s
+
+ Z_lP fit: slowest MPI rank 0 took 4.0 times the mean rank time
+
+ Built RI-RS representation,                             Execution time    0.2 s
+ 
+ RI-RS memory estimate per MPI process:
+   Available memory per process (system)                                44.18 GB
+   Required for Z_lP (dense upper bound; actual is sparser)              0.00 GB
+   Required for the χ and Σ steps                                        0.00 GB
+   Required for the W step                                               0.00 GB
+ 
+ Memory per MPI process after computing Z_lP:
+ Available memory per MPI process                                        44.2 GB
+ Used memory per MPI process                                              1.4 GB
+ Used memory of the node per MPI process                                 23.4 GB
+ Number of batches for χ, Σ matrices                                           1
+ 
+ Percentage of non-zero matrix elements in Z_lP                         100.00 %
+ Percentage of non-zero matrix elements in G_ll', χ_ll', W_ll'          100.00 %
+ Percentage of non-zero matrix elements in χ_PQ for time point 1        100.00 %
+ 
+ Computed χ(iτ,k=0) for time point            1 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point            2 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point            3 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point            4 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point            5 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point            6 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point            7 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point            8 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point            9 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point           10 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point           11 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point           12 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point           13 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point           14 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point           15 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point           16 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point           17 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point           18 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point           19 / 20,    Execution time    0.0 s
+ Computed χ(iτ,k=0) for time point           20 / 20,    Execution time    0.0 s
+ 
+ Computed W(iτ),                                         Execution time    0.1 s
+ Computed W(ω=0,k) for k-point batch          1 /  1, Execution time       0.0 s
+ 
+ Computed Σ^x(k=0),                                      Execution time    0.0 s
+ 
+ Percentage of non-zero matrix elements in Σ^c_α(iτ) for time point 1   100.00 %
+ Percentage of non-zero matrix elements in Σ^c_α(-iτ) for time point 1  100.00 %
+ 
+ Computed Σ^c(iτ) for time point              1 / 20,    Execution time    0.0 s
+ Percentage of non-zero matrix elements in Σ^c_β(iτ) for time point 1   100.00 %
+ Percentage of non-zero matrix elements in Σ^c_β(-iτ) for time point 1  100.00 %
+ 
+ Computed Σ^c(iτ) for time point              1 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              2 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              2 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              3 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              3 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              4 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              4 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              5 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              5 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              6 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              6 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              7 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              7 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              8 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              8 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              9 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              9 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             10 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             10 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             11 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             11 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             12 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             12 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             13 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             13 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             14 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             14 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             15 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             15 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             16 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             16 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             17 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             17 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             18 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             18 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             19 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             19 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             20 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             20 / 20,    Execution time    0.0 s
+
+ Starting GW Nevanlinna analytic continuation
+
+ GW Nevanlinna, accuracy for 6 fit windows:
+   Reliable levels                                            13 / 116    11.2 %
+   Unreliable levels (*)                                     103 / 116    88.8 %
+   Multi-solution levels (m)                                   0 / 116     0.0 %
+   Padé fallback of the full-frequency fit                     4 / 116     3.4 %
+ 
+ -------------------------------------------------------------------------------
+ evGW0 cycle   1 /  20
+ -------------------------------------------------------------------------------
+ evGW0 alpha HOMO (eV)                                                   -11.983
+ evGW0 alpha LUMO (eV)                                                     7.699
+ evGW0 alpha HOMO-LUMO gap (eV)                                           19.683
+ evGW0 beta HOMO (eV)                                                    -16.310
+ evGW0 beta LUMO (eV)                                                      0.985
+ evGW0 beta HOMO-LUMO gap (eV)                                            17.295
+ -------------------------------------------------------------------------------
+ Percentage of non-zero matrix elements in Σ^c_α(iτ) for time point 1   100.00 %
+ Percentage of non-zero matrix elements in Σ^c_α(-iτ) for time point 1  100.00 %
+ 
+ Computed Σ^c(iτ) for time point              1 / 20,    Execution time    0.0 s
+ Percentage of non-zero matrix elements in Σ^c_β(iτ) for time point 1   100.00 %
+ Percentage of non-zero matrix elements in Σ^c_β(-iτ) for time point 1  100.00 %
+ 
+ Computed Σ^c(iτ) for time point              1 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              2 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              2 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              3 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              3 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              4 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              4 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              5 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              5 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              6 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              6 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              7 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              7 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              8 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              8 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              9 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              9 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             10 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             10 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             11 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             11 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             12 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             12 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             13 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             13 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             14 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             14 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             15 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             15 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             16 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             16 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             17 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             17 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             18 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             18 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             19 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             19 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             20 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             20 / 20,    Execution time    0.0 s
+
+ Starting GW Nevanlinna analytic continuation
+
+ GW Nevanlinna, accuracy for 6 fit windows:
+   Reliable levels                                            19 / 116    16.4 %
+   Unreliable levels (*)                                      97 / 116    83.6 %
+   Multi-solution levels (m)                                   0 / 116     0.0 %
+   Padé fallback of the full-frequency fit                     2 / 116     1.7 %
+ 
+ -------------------------------------------------------------------------------
+ evGW0 cycle   2 /  20
+ -------------------------------------------------------------------------------
+ evGW0 alpha HOMO (eV)                                                   -12.131
+ evGW0 alpha LUMO (eV)                                                     7.814
+ evGW0 alpha HOMO-LUMO gap (eV)                                           19.945
+ evGW0 beta HOMO (eV)                                                    -16.328
+ evGW0 beta LUMO (eV)                                                      1.107
+ evGW0 beta HOMO-LUMO gap (eV)                                            17.436
+ Max. change to previous cycle (eV)                                     0.262189
+ -------------------------------------------------------------------------------
+ Percentage of non-zero matrix elements in Σ^c_α(iτ) for time point 1   100.00 %
+ Percentage of non-zero matrix elements in Σ^c_α(-iτ) for time point 1  100.00 %
+ 
+ Computed Σ^c(iτ) for time point              1 / 20,    Execution time    0.0 s
+ Percentage of non-zero matrix elements in Σ^c_β(iτ) for time point 1   100.00 %
+ Percentage of non-zero matrix elements in Σ^c_β(-iτ) for time point 1  100.00 %
+ 
+ Computed Σ^c(iτ) for time point              1 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              2 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              2 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              3 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              3 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              4 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              4 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              5 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              5 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              6 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              6 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              7 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              7 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              8 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              8 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              9 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              9 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             10 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             10 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             11 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             11 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             12 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             12 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             13 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             13 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             14 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             14 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             15 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             15 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             16 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             16 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             17 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             17 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             18 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             18 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             19 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             19 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             20 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             20 / 20,    Execution time    0.0 s
+
+ Starting GW Nevanlinna analytic continuation
+
+ GW Nevanlinna, accuracy for 6 fit windows:
+   Reliable levels                                            16 / 116    13.8 %
+   Unreliable levels (*)                                     100 / 116    86.2 %
+   Multi-solution levels (m)                                   0 / 116     0.0 %
+   Padé fallback of the full-frequency fit                     2 / 116     1.7 %
+ 
+ -------------------------------------------------------------------------------
+ evGW0 cycle   3 /  20
+ -------------------------------------------------------------------------------
+ evGW0 alpha HOMO (eV)                                                   -12.171
+ evGW0 alpha LUMO (eV)                                                     7.812
+ evGW0 alpha HOMO-LUMO gap (eV)                                           19.983
+ evGW0 beta HOMO (eV)                                                    -16.331
+ evGW0 beta LUMO (eV)                                                      1.111
+ evGW0 beta HOMO-LUMO gap (eV)                                            17.442
+ Max. change to previous cycle (eV)                                     0.039850
+ -------------------------------------------------------------------------------
+ Percentage of non-zero matrix elements in Σ^c_α(iτ) for time point 1   100.00 %
+ Percentage of non-zero matrix elements in Σ^c_α(-iτ) for time point 1  100.00 %
+ 
+ Computed Σ^c(iτ) for time point              1 / 20,    Execution time    0.0 s
+ Percentage of non-zero matrix elements in Σ^c_β(iτ) for time point 1   100.00 %
+ Percentage of non-zero matrix elements in Σ^c_β(-iτ) for time point 1  100.00 %
+ 
+ Computed Σ^c(iτ) for time point              1 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              2 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              2 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              3 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              3 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              4 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              4 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              5 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              5 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              6 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              6 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              7 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              7 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              8 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              8 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              9 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              9 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             10 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             10 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             11 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             11 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             12 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             12 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             13 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             13 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             14 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             14 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             15 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             15 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             16 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             16 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             17 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             17 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             18 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             18 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             19 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             19 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             20 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             20 / 20,    Execution time    0.0 s
+
+ Starting GW Nevanlinna analytic continuation
+
+ GW Nevanlinna, accuracy for 6 fit windows:
+   Reliable levels                                            16 / 116    13.8 %
+   Unreliable levels (*)                                     100 / 116    86.2 %
+   Multi-solution levels (m)                                   0 / 116     0.0 %
+   Padé fallback of the full-frequency fit                     2 / 116     1.7 %
+ 
+ -------------------------------------------------------------------------------
+ evGW0 cycle   4 /  20
+ -------------------------------------------------------------------------------
+ evGW0 alpha HOMO (eV)                                                   -12.176
+ evGW0 alpha LUMO (eV)                                                     7.812
+ evGW0 alpha HOMO-LUMO gap (eV)                                           19.987
+ evGW0 beta HOMO (eV)                                                    -16.331
+ evGW0 beta LUMO (eV)                                                      1.111
+ evGW0 beta HOMO-LUMO gap (eV)                                            17.442
+ Max. change to previous cycle (eV)                                     0.004509
+ -------------------------------------------------------------------------------
+ Percentage of non-zero matrix elements in Σ^c_α(iτ) for time point 1   100.00 %
+ Percentage of non-zero matrix elements in Σ^c_α(-iτ) for time point 1  100.00 %
+ 
+ Computed Σ^c(iτ) for time point              1 / 20,    Execution time    0.0 s
+ Percentage of non-zero matrix elements in Σ^c_β(iτ) for time point 1   100.00 %
+ Percentage of non-zero matrix elements in Σ^c_β(-iτ) for time point 1  100.00 %
+ 
+ Computed Σ^c(iτ) for time point              1 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              2 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              2 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              3 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              3 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              4 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              4 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              5 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              5 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              6 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              6 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              7 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              7 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              8 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              8 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              9 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point              9 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             10 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             10 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             11 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             11 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             12 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             12 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             13 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             13 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             14 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             14 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             15 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             15 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             16 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             16 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             17 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             17 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             18 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             18 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             19 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             19 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             20 / 20,    Execution time    0.0 s
+ Computed Σ^c(iτ) for time point             20 / 20,    Execution time    0.0 s
+
+ Starting GW Nevanlinna analytic continuation
+
+ GW Nevanlinna, accuracy for 6 fit windows:
+   Reliable levels                                            16 / 116    13.8 %
+   Unreliable levels (*)                                     100 / 116    86.2 %
+   Multi-solution levels (m)                                   0 / 116     0.0 %
+   Padé fallback of the full-frequency fit                     2 / 116     1.7 %
+ 
+ -------------------------------------------------------------------------------
+ evGW0 cycle   5 /  20
+ -------------------------------------------------------------------------------
+ evGW0 alpha HOMO (eV)                                                   -12.176
+ evGW0 alpha LUMO (eV)                                                     7.812
+ evGW0 alpha HOMO-LUMO gap (eV)                                           19.988
+ evGW0 beta HOMO (eV)                                                    -16.331
+ evGW0 beta LUMO (eV)                                                      1.111
+ evGW0 beta HOMO-LUMO gap (eV)                                            17.442
+ Max. change to previous cycle (eV)                                     0.000682
+ -------------------------------------------------------------------------------
+ 
+ evGW0 eigenvalue self-consistency reached in   5 cycles.
+ 
+ Keep nl_3c for BSE
+ 
+ Alpha channel (7 electrons):
+ SCF alpha HOMO (eV):                                                     -9.068
+ SCF alpha LUMO (eV):                                                      4.491
+ SCF alpha HOMO-LUMO gap (eV):                                            13.559
+ 
+ Beta channel (5 electrons):
+ SCF beta HOMO (eV):                                                     -12.883
+ SCF beta LUMO (eV):                                                      -2.750
+ SCF beta HOMO-LUMO gap (eV):                                             10.133
+ 
+ Both spin channels (12 electrons):
+ SCF HOMO (eV):                                                           -9.068
+ SCF LUMO (eV):                                                           -2.750
+ SCF HOMO-LUMO gap (eV):                                                   6.318
+ 
+ Alpha channel (7 electrons):
+ evGW0 alpha HOMO (eV):                                                  -12.176
+ evGW0 alpha LUMO (eV):                                                    7.812
+ evGW0 alpha HOMO-LUMO gap (eV):                                          19.988
+ 
+ Beta channel (5 electrons):
+ evGW0 beta HOMO (eV):                                                   -16.330
+ evGW0 beta LUMO (eV):                                                     1.111
+ evGW0 beta HOMO-LUMO gap (eV):                                           17.442
+ 
+ Both spin channels (12 electrons):
+ evGW0 HOMO (eV):                                                        -12.176
+ evGW0 LUMO (eV):                                                          1.111
+ evGW0 HOMO-LUMO gap (eV):                                                13.288
+ 
+ Alpha channel (7 electrons):
+ Hartree-Fock with SCF orbitals alpha HOMO (eV):                         -14.602
+ Hartree-Fock with SCF orbitals alpha LUMO (eV):                           9.262
+ Hartree-Fock with SCF orbitals alpha HOMO-LUMO gap (eV):                 23.864
+ 
+ Beta channel (5 electrons):
+ Hartree-Fock with SCF orbitals beta HOMO (eV):                          -15.682
+ Hartree-Fock with SCF orbitals beta LUMO (eV):                            2.983
+ Hartree-Fock with SCF orbitals beta HOMO-LUMO gap (eV):                  18.665
+ 
+ Both spin channels (12 electrons):
+ Hartree-Fock with SCF orbitals HOMO (eV):                               -14.602
+ Hartree-Fock with SCF orbitals LUMO (eV):                                 2.983
+ Hartree-Fock with SCF orbitals HOMO-LUMO gap (eV):                       17.586
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -31.905512134236837
+ RTBSE| GW levels of the active MOs (marked * or m, total)         100       116
+ 
+ /-----------------------------------------------------------------------------\
+ |                                                                             |
+ |              Linearized Real Time Bethe-Salpeter Propagation                |
+ |                                                                             |
+ \-----------------------------------------------------------------------------/
+ 
+ Apply delta pulse                                                             T
+ Apply DFT%EFIELD                                                              F
+
+ Use Tamm-Dancoff approximation                                                F
+
+ Maximum timestep t* [as]:                                                6.0855
+ Bound that sets t*:                                               RK4 stability
+ Applied timestep [as]:                                                   1.0000
+ Number of propagation steps:                                                  2
+ Total propagation time [as]:                                             2.0000
+ Estimated FFT frequency resolution without interpolation [eV]:      2067.833667
+ Nyquist frequency [eV]:                                             2067.833667
+ Estimated maximum oscillation frequency (gap-based) [eV]:            305.924412
+ GW flavor for computing GW eigenvalues used in RT-BSE:                    evGW0
+ Active-window occupied energy cutoff [eV]:                             1000.000
+ Active-window virtual energy cutoff [eV]:                              1000.000
+ First active occupied MO index:                                               1
+ Last active virtual MO index:                                                58
+ Number of active MOs:                                                        58
+
+ RTBSE| KERNEL header                                                        BSE
+ RTBSE| KERNEL%ENERGIES                                                       GW
+ RTBSE| KERNEL%SCREENING                                                SCREENED
+
+ RTBSE| Precomputed RT-BSE RI-RS V_aux kernel,           Execution time    0.0 s
+ 
+ RTBSE| W0 retained block fraction                                      1.000000
+ RTBSE| W0 retained Frobenius norm                                4.12968331E+04
+ RTBSE| Precomputed RT-BSE RI-RS W0_grid kernel,         Execution time    0.0 s
+ 
+ RTBSE| ----- ABBA Liouvillian diagnostic -----
+ RTBSE| n_spin = 2, joint N_OV = 622
+ RTBSE|
+ RTBSE| Hermitian residual ||(A+B) - (A+B)^H||_max                  1.377868E-12
+ RTBSE| Reality residual   ||(A+B) - (A+B)^T||_max                  1.377868E-12
+ RTBSE| Hermitian residual ||(A-B) - (A-B)^H||_max                  6.606815E-13
+ RTBSE| Reality residual   ||(A-B) - (A-B)^T||_max                  6.606815E-13
+ RTBSE| Upper bound to smallest eigenvalue of A-B (eV)                  6.187257
+ RTBSE|
+ RTBSE|                  Excitation index n               Excitation energy (eV)
+ RTBSE|                                   1                               6.0142
+ RTBSE|                                   2                               6.0145
+ RTBSE|                                   3                               6.1236
+ RTBSE|                                   4                               7.5805
+ RTBSE|                                   5                               7.5807
+ RTBSE|                                   6                               8.4045
+ RTBSE|                                   7                               9.4210
+ RTBSE|                                   8                               9.4216
+ RTBSE|                                   9                              14.2928
+ RTBSE|                                  10                              14.2931
+ RTBSE|                                  11                              14.7472
+ RTBSE|                                  12                              14.7474
+ RTBSE|                                  13                              14.9949
+ RTBSE|                                  14                              16.1424
+ RTBSE|                                  15                              16.1426
+ RTBSE|                                  16                              17.8414
+ RTBSE|                                  17                              17.8423
+ RTBSE|                                  18                              18.4784
+ RTBSE|                                  19                              19.8990
+ RTBSE|                                  20                              19.8995
+ RTBSE|                                  21                              20.1760
+ RTBSE|                                  22                              20.6537
+ RTBSE|                                  23                              21.8980
+ RTBSE|                                  24                              22.2091
+ RTBSE|                                  25                              22.2097
+ RTBSE|                                  26                              22.7150
+ RTBSE|                                  27                              22.7157
+ RTBSE|                                  28                              23.4100
+ RTBSE|                                  29                              23.6946
+ RTBSE|                                  30                              24.0500
+ RTBSE|                                  31                              24.0504
+ RTBSE|                                  32                              24.4045
+ RTBSE|                                  33                              24.4050
+ RTBSE|                                  34                              24.5017
+ RTBSE|                                  35                              24.7765
+ RTBSE|                                  36                              25.3083
+ RTBSE|                                  37                              25.3084
+ RTBSE|                                  38                              25.4467
+ RTBSE|                                  39                              25.7886
+ RTBSE|                                  40                              26.5293
+ RTBSE|                                  41                              26.5296
+ RTBSE|                                  42                              26.5322
+ RTBSE|                                  43                              26.5325
+ RTBSE|                                  44                              26.6068
+ RTBSE|                                  45                              26.6073
+ RTBSE|                                  46                              26.7035
+ RTBSE|                                  47                              26.7914
+ RTBSE|                                  48                              26.9212
+ RTBSE|                                  49                              26.9215
+ RTBSE|                                  50                              27.1880
+ RTBSE|                                  51                              27.1884
+ RTBSE|                                  52                              27.5547
+ RTBSE|                                  53                              28.5338
+ RTBSE|                                  54                              28.9239
+ RTBSE|                                  55                              28.9243
+ RTBSE|                                  56                              29.2514
+ RTBSE|                                  57                              29.3749
+ RTBSE|                                  58                              29.3752
+ RTBSE|                                  59                              29.4734
+ RTBSE|                                  60                              29.4745
+ RTBSE|                                  61                              29.7979
+ RTBSE|                                  62                              30.2016
+ RTBSE|                                  63                              30.7678
+ RTBSE|                                  64                              30.7736
+ RTBSE|                                  65                              30.8980
+ RTBSE|                                  66                              30.8989
+ RTBSE|                                  67                              31.0803
+ RTBSE|                                  68                              31.1878
+ RTBSE|                                  69                              31.1881
+ RTBSE|                                  70                              31.4811
+ RTBSE|                                  71                              31.4870
+ RTBSE|                                  72                              32.3224
+ RTBSE|                                  73                              32.8402
+ RTBSE|                                  74                              33.0643
+ RTBSE|                                  75                              33.2729
+ RTBSE|                                  76                              33.2733
+ RTBSE|                                  77                              33.3008
+ RTBSE|                                  78                              33.3011
+ RTBSE|                                  79                              33.6111
+ RTBSE|                                  80                              34.6202
+ RTBSE|                                  81                              34.6205
+ RTBSE|                                  82                              34.7129
+ RTBSE|                                  83                              35.3189
+ RTBSE|                                  84                              35.3195
+ RTBSE|                                  85                              35.5816
+ RTBSE|                                  86                              35.5969
+ RTBSE|                                  87                              36.3860
+ RTBSE|                                  88                              36.3863
+ RTBSE|                                  89                              36.8162
+ RTBSE|                                  90                              37.3979
+ RTBSE|                                  91                              37.4047
+ RTBSE|                                  92                              38.9252
+ RTBSE|                                  93                              39.0431
+ RTBSE|                                  94                              39.0496
+ RTBSE|                                  95                              39.6618
+ RTBSE|                                  96                              39.6618
+ RTBSE|                                  97                              40.0689
+ RTBSE|                                  98                              40.2389
+ RTBSE|                                  99                              40.2400
+ RTBSE|                                 100                              40.3366
+ RTBSE|                                 101                              40.3758
+ RTBSE|                                 102                              40.3764
+ RTBSE|                                 103                              40.9216
+ RTBSE|                                 104                              41.8670
+ RTBSE|                                 105                              41.8680
+ RTBSE|                                 106                              42.1036
+ RTBSE|                                 107                              42.1137
+ RTBSE|                                 108                              42.7029
+ RTBSE|                                 109                              42.7136
+ RTBSE|                                 110                              43.7519
+ RTBSE|                                 111                              43.7523
+ RTBSE|                                 112                              43.8688
+ RTBSE|                                 113                              44.5925
+ RTBSE|                                 114                              44.5930
+ RTBSE|                                 115                              44.6589
+ RTBSE|                                 116                              45.0711
+ RTBSE|                                 117                              45.7152
+ RTBSE|                                 118                              45.7162
+ RTBSE|                                 119                              45.8622
+ RTBSE|                                 120                              46.2122
+ RTBSE|                                 121                              46.2125
+ RTBSE|                                 122                              46.3507
+ RTBSE|                                 123                              47.2139
+ RTBSE|                                 124                              47.8026
+ RTBSE|                                 125                              47.8029
+ RTBSE|                                 126                              48.1064
+ RTBSE|                                 127                              48.1075
+ RTBSE|                                 128                              48.3945
+ RTBSE|                                 129                              48.4042
+ RTBSE|                                 130                              49.0150
+ RTBSE|                                 131                              49.2133
+ RTBSE|                                 132                              49.2136
+ RTBSE|                                 133                              49.7235
+ RTBSE|                                 134                              50.1867
+ RTBSE|                                 135                              50.1966
+ RTBSE|                                 136                              51.0766
+ RTBSE|                                 137                              51.0775
+ RTBSE|                                 138                              51.5769
+ RTBSE|                                 139                              52.2682
+ RTBSE|                                 140                              52.2734
+ RTBSE|                                 141                              52.4430
+ RTBSE|                                 142                              52.4444
+ RTBSE|                                 143                              52.5583
+ RTBSE|                                 144                              52.5590
+ RTBSE|                                 145                              53.2066
+ RTBSE|                                 146                              53.2129
+ RTBSE|                                 147                              54.0450
+ RTBSE|                                 148                              54.0496
+ RTBSE|                                 149                              54.3276
+ RTBSE|                                 150                              54.3293
+ RTBSE|                                 151                              54.3994
+ RTBSE|                                 152                              54.4348
+ RTBSE|                                 153                              54.4361
+ RTBSE|                                 154                              55.2501
+ RTBSE|                                 155                              55.2521
+ RTBSE|                                 156                              55.6246
+ RTBSE|                                 157                              55.8766
+ RTBSE|                                 158                              55.8824
+ RTBSE|                                 159                              56.3150
+ RTBSE|                                 160                              56.3246
+ RTBSE|                                 161                              57.1439
+ RTBSE|                                 162                              57.1452
+ RTBSE|                                 163                              57.4540
+ RTBSE|                                 164                              57.4551
+ RTBSE|                                 165                              58.2749
+ RTBSE|                                 166                              58.2885
+ RTBSE|                                 167                              58.4550
+ RTBSE|                                 168                              58.9121
+ RTBSE|                                 169                              58.9136
+ RTBSE|                                 170                              59.0856
+ RTBSE|                                 171                              59.0882
+ RTBSE|                                 172                              60.1282
+ RTBSE|                                 173                              61.1200
+ RTBSE|                                 174                              61.1250
+ RTBSE|                                 175                              61.3470
+ RTBSE|                                 176                              61.9239
+ RTBSE|                                 177                              61.9336
+ RTBSE|                                 178                              62.4393
+ RTBSE|                                 179                              62.4455
+ RTBSE|                                 180                              63.4195
+ RTBSE|                                 181                              63.4301
+ RTBSE|                                 182                              63.9940
+ RTBSE|                                 183                              64.3243
+ RTBSE|                                 184                              64.3361
+ RTBSE|                                 185                              65.1062
+ RTBSE|                                 186                              66.0730
+ RTBSE|                                 187                              66.0860
+ RTBSE|                                 188                              66.6276
+ RTBSE|                                 189                              66.6294
+ RTBSE|                                 190                              67.3988
+ RTBSE|                                 191                              67.6859
+ RTBSE|                                 192                              67.6889
+ RTBSE|                                 193                              68.2171
+ RTBSE|                                 194                              69.1484
+ RTBSE|                                 195                              69.1491
+ RTBSE|                                 196                              69.8895
+ RTBSE|                                 197                              69.8906
+ RTBSE|                                 198                              70.2831
+ RTBSE|                                 199                              70.8312
+ RTBSE|                                 200                              71.0649
+ RTBSE|                                 201                              73.5764
+ RTBSE|                                 202                              73.5834
+ RTBSE|                                 203                              74.3118
+ RTBSE|                                 204                              74.9910
+ RTBSE|                                 205                              75.3473
+ RTBSE|                                 206                              75.3553
+ RTBSE|                                 207                              75.6075
+ RTBSE|                                 208                              75.6080
+ RTBSE|                                 209                              76.2999
+ RTBSE|                                 210                              76.3751
+ RTBSE|                                 211                              76.4034
+ RTBSE|                                 212                              76.4801
+ RTBSE|                                 213                              76.4818
+ RTBSE|                                 214                              76.6986
+ RTBSE|                                 215                              76.8736
+ RTBSE|                                 216                              77.6384
+ RTBSE|                                 217                              77.8817
+ RTBSE|                                 218                              77.8923
+ RTBSE|                                 219                              78.4909
+ RTBSE|                                 220                              78.5104
+ RTBSE|                                 221                              79.2779
+ RTBSE|                                 222                              79.2917
+ RTBSE|                                 223                              79.4529
+ RTBSE|                                 224                              81.2698
+ RTBSE|                                 225                              81.6934
+ RTBSE|                                 226                              81.9274
+ RTBSE|                                 227                              81.9280
+ RTBSE|                                 228                              83.2579
+ RTBSE|                                 229                              83.2758
+ RTBSE|                                 230                              84.0361
+ RTBSE|                                 231                              84.6608
+ RTBSE|                                 232                              84.9322
+ RTBSE|                                 233                              85.0643
+ RTBSE|                                 234                              85.0941
+ RTBSE|                                 235                              87.9146
+ RTBSE|                                 236                              87.9159
+ RTBSE|                                 237                              88.5312
+ RTBSE|                                 238                              88.9128
+ RTBSE|                                 239                              88.9137
+ RTBSE|                                 240                              91.4465
+ RTBSE|                                 241                              94.9254
+ RTBSE|                                 242                              95.6701
+ RTBSE|                                 243                              97.3878
+ RTBSE|                                 244                              97.6643
+ RTBSE|                                 245                              97.7057
+ RTBSE|                                 246                              98.5483
+ RTBSE|                                 247                              99.4063
+ RTBSE|                                 248                              99.4163
+ RTBSE|                                 249                             108.6848
+ RTBSE|                                 250                             108.6949
+ RTBSE|                                 251                             109.1496
+ RTBSE|                                 252                             109.2476
+ RTBSE|                                 253                             109.5737
+ RTBSE|                                 254                             112.1751
+ RTBSE|                                 255                             113.4413
+ RTBSE|                                 256                             113.8701
+ RTBSE|                                 257                             113.9256
+ RTBSE|                                 258                             114.4196
+ RTBSE|                                 259                             115.1046
+ RTBSE|                                 260                             115.1294
+ RTBSE|                                 261                             115.4120
+ RTBSE|                                 262                             115.5368
+ RTBSE|                                 263                             115.6267
+ RTBSE|                                 264                             115.8680
+ RTBSE|                                 265                             116.0823
+ RTBSE|                                 266                             116.1570
+ RTBSE|                                 267                             121.8401
+ RTBSE|                                 268                             122.0502
+ RTBSE|                                 269                             123.2450
+ RTBSE|                                 270                             123.4561
+ RTBSE|                                 271                             128.6828
+ RTBSE|                                 272                             128.6947
+ RTBSE|                                 273                             130.3896
+ RTBSE|                                 274                             130.3931
+ RTBSE|                                 275                             133.5462
+ RTBSE|                                 276                             133.5675
+ RTBSE|                                 277                             134.2188
+ RTBSE|                                 278                             134.8753
+ RTBSE|                                 279                             134.8839
+ RTBSE|                                 280                             135.1891
+ RTBSE|                                 281                             135.2147
+ RTBSE|                                 282                             135.4067
+ RTBSE|                                 283                             135.6983
+ RTBSE|                                 284                             136.0205
+ RTBSE|                                 285                             136.2815
+ RTBSE|                                 286                             136.4439
+ RTBSE|                                 287                             136.6658
+ RTBSE|                                 288                             136.8937
+ RTBSE|                                 289                             137.0922
+ RTBSE|                                 290                             137.1012
+ RTBSE|                                 291                             137.3518
+ RTBSE|                                 292                             137.5833
+ RTBSE|                                 293                             138.1351
+ RTBSE|                                 294                             138.4709
+ RTBSE|                                 295                             141.0002
+ RTBSE|                                 296                             141.6273
+ RTBSE|                                 297                             141.7909
+ RTBSE|                                 298                             141.8524
+ RTBSE|                                 299                             142.4780
+ RTBSE|                                 300                             142.5809
+ RTBSE|                                 301                             142.6388
+ RTBSE|                                 302                             142.8315
+ RTBSE|                                 303                             142.9103
+ RTBSE|                                 304                             143.3725
+ RTBSE|                                 305                             143.4191
+ RTBSE|                                 306                             143.5075
+ RTBSE|                                 307                             143.6140
+ RTBSE|                                 308                             143.9463
+ RTBSE|                                 309                             145.1655
+ RTBSE|                                 310                             145.5896
+ RTBSE|                                 311                             149.7443
+ RTBSE|                                 312                             150.0329
+ RTBSE|                                 313                             150.7991
+ RTBSE|                                 314                             151.4577
+ RTBSE|                                 315                             155.6245
+ RTBSE|                                 316                             157.3526
+ RTBSE|                                 317                             157.5877
+ RTBSE|                                 318                             158.7842
+ RTBSE|                                 319                             163.6310
+ RTBSE|                                 320                             164.3489
+ RTBSE|                                 321                             165.2208
+ RTBSE|                                 322                             165.5015
+ RTBSE|                                 323                             184.7723
+ RTBSE|                                 324                             184.8020
+ RTBSE|                                 325                             186.0531
+ RTBSE|                                 326                             186.0569
+ RTBSE|                                 327                             187.6213
+ RTBSE|                                 328                             187.6576
+ RTBSE|                                 329                             188.2877
+ RTBSE|                                 330                             188.2939
+ RTBSE|                                 331                             188.5094
+ RTBSE|                                 332                             188.5149
+ RTBSE|                                 333                             189.3175
+ RTBSE|                                 334                             189.3404
+ RTBSE|                                 335                             190.7039
+ RTBSE|                                 336                             190.7370
+ RTBSE|                                 337                             191.0657
+ RTBSE|                                 338                             191.0802
+ RTBSE|                                 339                             191.2161
+ RTBSE|                                 340                             191.2275
+ RTBSE|                                 341                             191.5309
+ RTBSE|                                 342                             191.8437
+ RTBSE|                                 343                             191.8946
+ RTBSE|                                 344                             191.9328
+ RTBSE|                                 345                             192.4835
+ RTBSE|                                 346                             192.8028
+ RTBSE|                                 347                             192.8277
+ RTBSE|                                 348                             193.2295
+ RTBSE|                                 349                             193.2836
+ RTBSE|                                 350                             193.8310
+ RTBSE|                                 351                             193.8988
+ RTBSE|                                 352                             194.4497
+ RTBSE|                                 353                             194.4837
+ RTBSE|                                 354                             194.6865
+ RTBSE|                                 355                             194.7090
+ RTBSE|                                 356                             194.9114
+ RTBSE|                                 357                             194.9420
+ RTBSE|                                 358                             194.9945
+ RTBSE|                                 359                             195.0092
+ RTBSE|                                 360                             195.0508
+ RTBSE|                                 361                             195.0895
+ RTBSE|                                 362                             195.1519
+ RTBSE|                                 363                             195.5357
+ RTBSE|                                 364                             195.7047
+ RTBSE|                                 365                             195.8615
+ RTBSE|                                 366                             196.0214
+ RTBSE|                                 367                             196.1025
+ RTBSE|                                 368                             196.1227
+ RTBSE|                                 369                             196.3272
+ RTBSE|                                 370                             196.5387
+ RTBSE|                                 371                             196.5645
+ RTBSE|                                 372                             196.6325
+ RTBSE|                                 373                             196.8688
+ RTBSE|                                 374                             197.0989
+ RTBSE|                                 375                             197.1492
+ RTBSE|                                 376                             197.3825
+ RTBSE|                                 377                             197.7977
+ RTBSE|                                 378                             198.2281
+ RTBSE|                                 379                             198.2400
+ RTBSE|                                 380                             198.8188
+ RTBSE|                                 381                             198.9311
+ RTBSE|                                 382                             199.1128
+ RTBSE|                                 383                             199.2347
+ RTBSE|                                 384                             200.1333
+ RTBSE|                                 385                             200.1747
+ RTBSE|                                 386                             200.3882
+ RTBSE|                                 387                             200.4648
+ RTBSE|                                 388                             200.5081
+ RTBSE|                                 389                             200.7655
+ RTBSE|                                 390                             200.7817
+ RTBSE|                                 391                             201.1703
+ RTBSE|                                 392                             201.1934
+ RTBSE|                                 393                             201.3084
+ RTBSE|                                 394                             201.4222
+ RTBSE|                                 395                             201.6443
+ RTBSE|                                 396                             201.6596
+ RTBSE|                                 397                             201.9271
+ RTBSE|                                 398                             202.4892
+ RTBSE|                                 399                             202.8120
+ RTBSE|                                 400                             202.9674
+ RTBSE|                                 401                             202.9887
+ RTBSE|                                 402                             203.0200
+ RTBSE|                                 403                             203.6612
+ RTBSE|                                 404                             203.7878
+ RTBSE|                                 405                             203.9318
+ RTBSE|                                 406                             204.0471
+ RTBSE|                                 407                             204.2711
+ RTBSE|                                 408                             204.7590
+ RTBSE|                                 409                             205.2275
+ RTBSE|                                 410                             205.6995
+ RTBSE|                                 411                             206.0486
+ RTBSE|                                 412                             206.0577
+ RTBSE|                                 413                             206.4504
+ RTBSE|                                 414                             207.7129
+ RTBSE|                                 415                             207.7208
+ RTBSE|                                 416                             208.0790
+ RTBSE|                                 417                             208.1832
+ RTBSE|                                 418                             210.0737
+ RTBSE|                                 419                             210.1194
+ RTBSE|                                 420                             210.2292
+ RTBSE|                                 421                             212.6251
+ RTBSE|                                 422                             212.7743
+ RTBSE|                                 423                             213.0229
+ RTBSE|                                 424                             214.1851
+ RTBSE|                                 425                             214.5848
+ RTBSE|                                 426                             215.2855
+ RTBSE|                                 427                             215.7025
+ RTBSE|                                 428                             215.7442
+ RTBSE|                                 429                             215.9066
+ RTBSE|                                 430                             216.2605
+ RTBSE|                                 431                             217.2210
+ RTBSE|                                 432                             217.6117
+ RTBSE|                                 433                             217.6253
+ RTBSE|                                 434                             217.7196
+ RTBSE|                                 435                             217.9666
+ RTBSE|                                 436                             218.0885
+ RTBSE|                                 437                             218.1578
+ RTBSE|                                 438                             219.4140
+ RTBSE|                                 439                             219.8191
+ RTBSE|                                 440                             219.9704
+ RTBSE|                                 441                             222.1054
+ RTBSE|                                 442                             222.1444
+ RTBSE|                                 443                             222.2243
+ RTBSE|                                 444                             222.2540
+ RTBSE|                                 445                             222.2541
+ RTBSE|                                 446                             222.3291
+ RTBSE|                                 447                             222.3302
+ RTBSE|                                 448                             222.8418
+ RTBSE|                                 449                             223.0607
+ RTBSE|                                 450                             223.0853
+ RTBSE|                                 451                             223.1893
+ RTBSE|                                 452                             223.1964
+ RTBSE|                                 453                             224.0487
+ RTBSE|                                 454                             224.0493
+ RTBSE|                                 455                             224.2474
+ RTBSE|                                 456                             224.3767
+ RTBSE|                                 457                             224.4807
+ RTBSE|                                 458                             224.5614
+ RTBSE|                                 459                             224.9174
+ RTBSE|                                 460                             224.9246
+ RTBSE|                                 461                             226.4555
+ RTBSE|                                 462                             226.4566
+ RTBSE|                                 463                             227.1831
+ RTBSE|                                 464                             227.1841
+ RTBSE|                                 465                             228.0910
+ RTBSE|                                 466                             228.0912
+ RTBSE|                                 467                             228.2816
+ RTBSE|                                 468                             228.2850
+ RTBSE|                                 469                             228.3088
+ RTBSE|                                 470                             228.9057
+ RTBSE|                                 471                             228.9059
+ RTBSE|                                 472                             229.6490
+ RTBSE|                                 473                             229.6495
+ RTBSE|                                 474                             229.7481
+ RTBSE|                                 475                             229.8788
+ RTBSE|                                 476                             229.8809
+ RTBSE|                                 477                             229.9707
+ RTBSE|                                 478                             229.9708
+ RTBSE|                                 479                             230.2399
+ RTBSE|                                 480                             230.2403
+ RTBSE|                                 481                             232.0735
+ RTBSE|                                 482                             232.0808
+ RTBSE|                                 483                             232.1511
+ RTBSE|                                 484                             232.1526
+ RTBSE|                                 485                             232.4208
+ RTBSE|                                 486                             232.4233
+ RTBSE|                                 487                             232.4511
+ RTBSE|                                 488                             232.4540
+ RTBSE|                                 489                             233.0234
+ RTBSE|                                 490                             233.0248
+ RTBSE|                                 491                             233.0744
+ RTBSE|                                 492                             233.1168
+ RTBSE|                                 493                             233.7461
+ RTBSE|                                 494                             233.7475
+ RTBSE|                                 495                             234.2510
+ RTBSE|                                 496                             234.2953
+ RTBSE|                                 497                             236.0921
+ RTBSE|                                 498                             236.0925
+ RTBSE|                                 499                             237.2606
+ RTBSE|                                 500                             237.2611
+ RTBSE|                                 501                             238.8419
+ RTBSE|                                 502                             238.8430
+ RTBSE|                                 503                             239.2807
+ RTBSE|                                 504                             239.7710
+ RTBSE|                                 505                             239.8118
+ RTBSE|                                 506                             240.6130
+ RTBSE|                                 507                             240.6148
+ RTBSE|                                 508                             241.3000
+ RTBSE|                                 509                             241.3452
+ RTBSE|                                 510                             241.7631
+ RTBSE|                                 511                             243.4328
+ RTBSE|                                 512                             243.4344
+ RTBSE|                                 513                             244.6190
+ RTBSE|                                 514                             244.6240
+ RTBSE|                                 515                             245.9241
+ RTBSE|                                 516                             245.9282
+ RTBSE|                                 517                             247.0431
+ RTBSE|                                 518                             248.3596
+ RTBSE|                                 519                             248.3638
+ RTBSE|                                 520                             248.6123
+ RTBSE|                                 521                             248.6964
+ RTBSE|                                 522                             249.7871
+ RTBSE|                                 523                             249.7887
+ RTBSE|                                 524                             250.1758
+ RTBSE|                                 525                             250.1764
+ RTBSE|                                 526                             250.8939
+ RTBSE|                                 527                             251.7996
+ RTBSE|                                 528                             251.8005
+ RTBSE|                                 529                             251.8057
+ RTBSE|                                 530                             251.8061
+ RTBSE|                                 531                             254.0635
+ RTBSE|                                 532                             254.1138
+ RTBSE|                                 533                             254.8616
+ RTBSE|                                 534                             254.8624
+ RTBSE|                                 535                             255.2759
+ RTBSE|                                 536                             255.5480
+ RTBSE|                                 537                             255.5962
+ RTBSE|                                 538                             255.6080
+ RTBSE|                                 539                             255.6097
+ RTBSE|                                 540                             257.3042
+ RTBSE|                                 541                             257.3053
+ RTBSE|                                 542                             257.4873
+ RTBSE|                                 543                             258.0364
+ RTBSE|                                 544                             258.0371
+ RTBSE|                                 545                             258.3494
+ RTBSE|                                 546                             258.5123
+ RTBSE|                                 547                             258.5125
+ RTBSE|                                 548                             259.2092
+ RTBSE|                                 549                             259.2108
+ RTBSE|                                 550                             259.3087
+ RTBSE|                                 551                             260.3413
+ RTBSE|                                 552                             260.4948
+ RTBSE|                                 553                             260.4956
+ RTBSE|                                 554                             260.6714
+ RTBSE|                                 555                             260.6744
+ RTBSE|                                 556                             261.4373
+ RTBSE|                                 557                             261.4405
+ RTBSE|                                 558                             261.4406
+ RTBSE|                                 559                             261.8339
+ RTBSE|                                 560                             262.4587
+ RTBSE|                                 561                             262.4593
+ RTBSE|                                 562                             262.7448
+ RTBSE|                                 563                             262.9663
+ RTBSE|                                 564                             263.6188
+ RTBSE|                                 565                             263.9541
+ RTBSE|                                 566                             263.9887
+ RTBSE|                                 567                             264.0055
+ RTBSE|                                 568                             264.4403
+ RTBSE|                                 569                             264.5417
+ RTBSE|                                 570                             264.5419
+ RTBSE|                                 571                             264.5921
+ RTBSE|                                 572                             264.5940
+ RTBSE|                                 573                             264.9877
+ RTBSE|                                 574                             265.3613
+ RTBSE|                                 575                             265.3615
+ RTBSE|                                 576                             265.9140
+ RTBSE|                                 577                             265.9176
+ RTBSE|                                 578                             266.2261
+ RTBSE|                                 579                             266.5830
+ RTBSE|                                 580                             266.5834
+ RTBSE|                                 581                             266.9553
+ RTBSE|                                 582                             266.9572
+ RTBSE|                                 583                             268.4085
+ RTBSE|                                 584                             268.5052
+ RTBSE|                                 585                             268.8477
+ RTBSE|                                 586                             269.5354
+ RTBSE|                                 587                             269.5637
+ RTBSE|                                 588                             269.5968
+ RTBSE|                                 589                             270.0174
+ RTBSE|                                 590                             270.0263
+ RTBSE|                                 591                             270.0652
+ RTBSE|                                 592                             270.1206
+ RTBSE|                                 593                             270.4095
+ RTBSE|                                 594                             270.4489
+ RTBSE|                                 595                             270.6812
+ RTBSE|                                 596                             270.7932
+ RTBSE|                                 597                             270.8176
+ RTBSE|                                 598                             271.6250
+ RTBSE|                                 599                             271.6339
+ RTBSE|                                 600                             271.7322
+ RTBSE|                                 601                             272.6187
+ RTBSE|                                 602                             272.6196
+ RTBSE|                                 603                             273.7566
+ RTBSE|                                 604                             273.7580
+ RTBSE|                                 605                             277.1566
+ RTBSE|                                 606                             277.1648
+ RTBSE|                                 607                             278.3894
+ RTBSE|                                 608                             278.6043
+ RTBSE|                                 609                             278.6131
+ RTBSE|                                 610                             280.1650
+ RTBSE|                                 611                             281.9190
+ RTBSE|                                 612                             282.4321
+ RTBSE|                                 613                             283.7917
+ RTBSE|                                 614                             283.9177
+ RTBSE|                                 615                             286.3408
+ RTBSE|                                 616                             286.3439
+ RTBSE|                                 617                             288.3889
+ RTBSE|                                 618                             288.3907
+ RTBSE|                                 619                             290.9103
+ RTBSE|                                 620                             290.9204
+ RTBSE|                                 621                             292.5167
+ RTBSE|                                 622                             292.5261
+ RTBSE|
+ RTBSE| Applying delta pulse
+ RTBSE| Delta pulse elements (a.u.) :   -0.1000E-002  -0.0000E+000  -0.0000E+000
+ RTBSE| Metric difference after delta kick                       0.87612261E-003
+ RTBSE| Estimated runtime for propagation [s]                              0.170
+ RTBSE|
+ RTBSE| Simulation step   Step time [s]       El. number (α)      El. number (β)
+ RTBSE|               0           0.085           0.700E+001          0.500E+001
+ RTBSE|               1           0.087           0.700E+001          0.500E+001
+ STATIC_POL|         spin  element Re [a.u.]              Im [a.u.]
+ STATIC_POL|            1    1,  1      2.2953924100E-003      7.3713405247E-017
+ STATIC_POL|            1    2,  1     -1.8365326654E-008      2.0427329023E-017
+ STATIC_POL|            1    3,  1     -3.4120092778E-008      6.1489328587E-018
+ STATIC_POL|            2    1,  1      1.5971216380E-003      3.1132753612E-017
+ STATIC_POL|            2    2,  1     -2.7759041217E-008      1.0781916354E-017
+ STATIC_POL|            2    3,  1     -4.0068003944E-008      1.1882502817E-017
+ STATIC_POL|         TOT     1,  1      3.8925140480E-003      1.0484615886E-016
+ STATIC_POL|         TOT     2,  1     -4.6124367871E-008      3.1209245377E-017
+ STATIC_POL|         TOT     3,  1     -7.4188096721E-008      1.8031435676E-017
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops    29 x    26 x    29               174928       0.0%    100.0%      0.0%     
+ flops    29 x    32 x    29               215296       0.0%    100.0%      0.0%     
+ flops    29 x    29 x     5              1009200       0.0%    100.0%      0.0%     
+ flops    29 x    29 x     7              1412880       0.0%    100.0%      0.0%     
+ flops    16 x    87 x    16             14254080       0.0%    100.0%      0.0%     
+ flops    16 x    16 x    87             72339456       0.0%    100.0%      0.0%     
+ flops    87 x    87 x    16             75568896       0.0%    100.0%      0.0%     
+ flops    16 x    87 x    32            285081600       0.0%    100.0%      0.0%     
+ flops    32 x    87 x    16            285081600       0.0%    100.0%      0.0%     
+ flops    16 x    87 x    87            393345792       0.0%    100.0%      0.0%     
+ flops    16 x    29 x    16            638567936       0.0%    100.0%      0.0%     
+ flops    16 x    16 x    29            652124160       0.0%    100.0%      0.0%     
+ flops    16 x    29 x    29           1181975040       0.0%    100.0%      0.0%     
+ flops    29 x    29 x    16           1426228352       0.0%    100.0%      0.0%     
+ flops    16 x    32 x    87           1446789120       0.0%    100.0%      0.0%     
+ flops    32 x    16 x    87           1446789120       0.0%    100.0%      0.0%     
+ flops    87 x    87 x    32           1550131200       0.0%    100.0%      0.0%     
+ flops    32 x    87 x    32           5701632000       0.0%    100.0%      0.0%     
+ flops    32 x    87 x    87           7866915840       0.0%    100.0%      0.0%     
+ flops    32 x    29 x    16          12762984448       0.0%    100.0%      0.0%     
+ flops    16 x    29 x    32          12796689408       0.0%    100.0%      0.0%     
+ flops    16 x    32 x    29          13042483200       0.0%    100.0%      0.0%     
+ flops    32 x    16 x    29          13042483200       0.0%    100.0%      0.0%     
+ flops    32 x    29 x    29          23639500800       0.0%    100.0%      0.0%     
+ flops    29 x    29 x    32          28513048704       0.0%    100.0%      0.0%     
+ flops    32 x    32 x    87          28935782400       0.0%    100.0%      0.0%     
+ flops    32 x    29 x    32         255838285824       0.0%    100.0%      0.0%     
+ flops    32 x    32 x    29         260849664000       0.0%    100.0%      0.0%     
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                       672.460558E+09       0.0%    100.0%      0.0%
+ flops max/rank                    134.696596E+09       0.0%    100.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                           11848370       0.0%    100.0%      0.0%
+ number of processed stacks                780063       0.0%    100.0%      0.0%
+ average stack size                                     0.0      15.2       0.0
+ marketing flops                   674.013381E+09
+ -------------------------------------------------------------------------------
+ # multiplications                          23619
+ max memory usage/rank               2.321441E+09
+ # max total images/rank                        2
+ # max 3D layers                                1
+ # MPI messages exchanged                  944760
+ MPI messages size (bytes):
+  total size                        82.738455E+09
+  min size                           0.000000E+00
+  max size                         516.096000E+03
+  average size                      87.576164E+03
+ MPI breakdown and total messages size (bytes):
+             size <=      128              356144                        0
+       128 < size <=     8192               22364                148664672
+      8192 < size <=    32768                  40                   696928
+     32768 < size <=   131072              429494              22203831904
+    131072 < size <=  4194304              136718              60394420224
+   4194304 < size <= 16777216                   0                        0
+  16777216 < size                               0                        0
+ -------------------------------------------------------------------------------
+
+ *** WARNING in dbcsr_mm.F:301 :: Using a non-square number of MPI ranks ***
+ *** might lead to poor performance. Used ranks: 8 Suggested: 9 16       ***
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast               29                     12.
+ MP_Allreduce        94902                     14.
+ MP_Alltoall        134311                   1580.
+ MP_ISend           356348                  34659.
+ MP_IRecv           342860                  29732.
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GRID STATISTICS                              -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ LP    KERNEL             BACKEND                              COUNT     PERCENT
+ 6     collocate ortho    CPU                                  12054      49.87%
+ 6     integrate ortho    CPU                                  12054      49.87%
+ 0     collocate general  CPU                                     32       0.13%
+ 0     integrate general  CPU                                     32       0.13%
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                           2859     0.000     0.000    37.673    45.176
+ 1d_local                          1420     0.007     0.008    19.063    23.906
+ 2d_local                          1419     0.008     0.009    18.597    21.258
+ 2d_l_bw_o_192_192_24               521    10.469    12.073    10.469    12.073
+ 2d_l_fw_o_192_192_24               405     7.554     9.215     7.554     9.215
+ 1d_l_bw_o_192_4609                 521     0.978     7.825     0.978     7.825
+ 1d_l_fw_o_192_4609                 405     0.400     3.202     0.400     3.202
+ 2d_l_fw_o_120_120_15                82     0.253     0.345     0.253     0.345
+ 2d_l_bw_o_120_120_15                82     0.209     0.234     0.209     0.234
+ 1d_l_fw_o_120_1803                  82     0.027     0.218     0.027     0.218
+ 1d_l_bw_o_120_1803                  82     0.022     0.176     0.022     0.176
+ 2d_l_bw_o_64_64_8                   82     0.038     0.040     0.038     0.040
+ 2d_l_fw_o_270_270_34                 1     0.026     0.040     0.026     0.040
+ 2d_l_fw_o_64_64_8                   82     0.018     0.023     0.018     0.023
+ 1d_l_fw_o_270_9113                   1     0.009     0.023     0.009     0.023
+ register_2d_local                   10     0.000     0.000     0.012     0.012
+ 2d_l_bw_o_40_40_5                   82     0.008     0.010     0.008     0.010
+ 1d_l_fw_o_64_513                    82     0.001     0.009     0.001     0.009
+ 1d_l_bw_o_64_513                    82     0.001     0.008     0.001     0.008
+ 2d_l_fw_o_40_40_5                   82     0.005     0.005     0.005     0.005
+ register_2d_l_fw_o_192_192_24        1     0.002     0.003     0.002     0.003
+ register_2d_l_fw_o_270_270_34        1     0.002     0.002     0.002     0.002
+ 1d_l_fw_o_40_203                    82     0.000     0.002     0.000     0.002
+ 1d_l_bw_o_40_203                    82     0.000     0.002     0.000     0.002
+ register_2d_l_bw_o_192_192_24        1     0.002     0.002     0.002     0.002
+ register_2d_l_fw_o_120_120_15        1     0.001     0.002     0.001     0.002
+ register_2d_l_bw_o_270_270_34        1     0.001     0.002     0.001     0.002
+ register_1d_local                   10     0.000     0.000     0.001     0.001
+ register_2d_l_fw_o_40_40_5           1     0.001     0.001     0.001     0.001
+ register_2d_l_bw_o_120_120_15        1     0.001     0.001     0.001     0.001
+ register_2d_l_bw_o_40_40_5           1     0.001     0.001     0.001     0.001
+ register_2d_l_fw_o_64_64_8           1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_192_4609          1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_192_4609          1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_270_9113          1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_270_9113          1     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_3_6                        1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_120_1803          1     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_64_64_8           1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_120_1803          1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_40_203            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_40_203            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_64_513            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_64_513            1     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  6          36          37
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                1391
+
+ -------------------------------------------------------------------------------
+ ----                             MULTIGRID INFO                            ----
+ -------------------------------------------------------------------------------
+ count for grid        1:          65739          cutoff [a.u.]          250.00
+ count for grid        2:          28961          cutoff [a.u.]           83.33
+ count for grid        3:          23803          cutoff [a.u.]           27.78
+ count for grid        4:          11436          cutoff [a.u.]            9.26
+ total gridlevel count  :         129939
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group              123
+ MP_Bcast              283                 174422.
+ MP_Allreduce        10887                   3501.
+ MP_Sync               472
+ MP_Alltoall          1715               32245352.
+ MP_SendRecv          1802                 667409.
+ MP_ISendRecv         2884                 414196.
+ MP_Wait              5404
+ MP_comm_split         108
+ MP_ISend             2016                1818624.
+ MP_IRecv             2016                1818624.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ M. Graml, R. Tyagi, R. Pasquier, Š. Marek, J. Wilhelm.
+ arXiv, 2610.11767 (2026).
+ Optical absorption spectra from the GW-Bethe-Salpeter framework for thousands 
+ of atoms.
+ https://doi.org/10.48550/arXiv.2610.11767
+
+ Š. Marek, J. Wilhelm.
+ J. Chem. Theory Comput. 21, 9814-9822 (2025).
+ Linear and Nonlinear Optical Properties of Molecules from Real-Time Propagation 
+ Based on the Bethe–Salpeter Equation.
+ https://doi.org/10.1021/acs.jctc.5c01246
+
+ M. Graml, K. Zollner, D. Hernangómez-Pérez, P. E. Faria Junior, J. Wilhelm.
+ J. Chem. Theory Comput. 20, 2202-2208 (2024).
+ Low-scaling GW algorithm applied to twisted transition-metal dichalcogenide 
+ heterobilayers.
+ https://doi.org/10.1021/acs.jctc.3c01230
+
+ J. Fei, C.-N. Yeh, E. Gull.
+ Phys. Rev. Lett. 126, 056402 (2021).
+ Nevanlinna Analytical Continuation.
+ https://doi.org/10.1103/PhysRevLett.126.056402
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ M. Guidon, J. Hutter, J. VandeVondele.
+ J. Chem. Theory Comput. 5, 3010-3021 (2009).
+ Robust Periodic Hartree-Fock Exchange for Large-Scale Simulations Using 
+ Gaussian Basis Sets.
+ https://doi.org/10.1021/ct900494g
+
+ M. Guidon, F. Schiffmann, J. Hutter, J. VandeVondele.
+ J. Chem. Phys. 128, 214104 (2008).
+ Ab initio molecular dynamics using hybrid density functionals.
+ https://doi.org/10.1063/1.2931945
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 127, 114105 (2007).
+ Gaussian basis sets for accurate calculations on molecular systems in gas and 
+ condensed phases.
+ https://doi.org/10.1063/1.2770708
+
+ J. VandeVondele, M. Krack, F. Mohamed, M. Parrinello, T. Chassaing, J. Hutter.
+ Comput. Phys. Commun. 167, 103-128 (2005).
+ QUICKSTEP: Fast and accurate density functional calculations using a mixed 
+ Gaussian and plane waves approach.
+ https://doi.org/10.1016/j.cpc.2004.12.014
+
+ M. Krack.
+ Theor. Chem. Acc. 114, 145-152 (2005).
+ Pseudopotentials for H to Kr optimized for gradient-corrected 
+ exchange-correlation functionals.
+ https://doi.org/10.1007/s00214-005-0655-y
+
+ G. J. Martyna, M. E. Tuckerman.
+ J. Chem. Phys. 110, 2810-2821 (1999).
+ A reciprocal space based method for treating long range interactions in ab 
+ initio and force-field-based calculations in clusters.
+ https://doi.org/10.1063/1.477923
+
+ C. Hartwigsen, S. Goedecker, J. Hutter.
+ Phys. Rev. B 58, 3641-3662 (1998).
+ Relativistic separable dual-space Gaussian pseudopotentials from H to Rn.
+ https://doi.org/10.1103/PhysRevB.58.3641
+
+ G. Lippert, J. Hutter, M. Parrinello.
+ Mol. Phys. 92, 477-487 (1997).
+ A hybrid Gaussian and plane wave density functional scheme.
+ https://doi.org/10.1080/002689797170220
+
+ S. Goedecker, M. Teter, J. Hutter.
+ Phys. Rev. B 54, 1703-1710 (1996).
+ Separable dual-space Gaussian pseudopotentials.
+ https://doi.org/10.1103/PhysRevB.54.1703
+
+ J. P. Perdew, K. Burke, M. Ernzerhof.
+ Phys. Rev. Lett. 77, 3865-3868 (1996).
+ Generalized gradient approximation made simple.
+ https://doi.org/10.1103/PhysRevLett.77.3865
+
+ C. G. Broyden.
+ Math. Comput. 19, 577-593 (1965).
+ A class of methods for solving nonlinear simultaneous equations.
+ https://doi.org/10.1090/S0025-5718-1965-0198670-6
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.067    0.068  179.033  179.035
+ run_propagation_linearized_bse       1  2.0    0.011    0.011  177.965  177.975
+ qs_energies                          1  3.0    0.021    0.021  148.092  148.092
+ scf_env_do_scf                       1  4.0    0.006    0.007  141.389  141.390
+ scf_env_do_scf_inner_loop           40  5.0    0.018    0.024  141.383  141.384
+ qs_ks_build_kohn_sham_matrix        41  8.0    0.025    0.031  103.995  104.026
+ qs_ks_update_qs_env                 40  6.0    0.001    0.001  103.484  103.515
+ rebuild_ks_matrix                   40  7.0    0.000    0.000  103.473  103.503
+ fft_wrap_pw1pw2                   1419 10.8    0.034    0.037   93.544   96.577
+ fft_wrap_pw1pw2_250                926 11.9    1.095    1.546   89.170   90.846
+ fft3d_ps                          1419 12.8   43.736   53.203   81.927   89.831
+ qs_vxc_create                       41  9.0    0.004    0.004   76.023   76.484
+ xc_vxc_pw_create                    40 10.0    1.314    1.879   76.019   76.480
+ mp_alltoall_z22v                  1419 14.8   27.094   45.395   27.094   45.395
+ xc_rho_set_and_dset_create          40 11.0    3.190    4.569   38.901   39.442
+ xc_pw_divergence                    80 11.0    2.056    3.212   34.327   35.559
+ diagnose_liouvillian_eigenvalu       1  3.0    0.000    0.002   29.633   29.636
+ apply_liouvillian                 1252  5.0    0.022    0.028   29.630   29.635
+ assemble_abba_blocks                 1  4.0    0.013    0.016   29.550   29.550
+ build_shared_sex                  1252  6.0    0.015    0.021   27.254   27.274
+ yz_to_x                            652 13.5    4.408    5.761   17.638   27.034
+ x_to_yz                            767 14.0    6.645    8.462   20.509   26.856
+ compute_sigma_ri_rs_complex       2504  7.0    0.030    0.040   26.313   26.356
+ compute_sigma_ri_rs               5008  8.0    0.095    0.123   26.263   26.286
+ dbcsr_multiply_generic           23619 10.0    0.524    0.570   26.069   26.241
+ qs_rho_update_rho_low               41  6.0    0.002    0.002   22.818   22.818
+ calculate_rho_elec                  82  7.0    0.278    0.279   22.816   22.816
+ dbcsr_contract_ABA               10017  9.0    0.044    0.050   22.505   22.668
+ density_rs2pw                       82  8.0    0.005    0.005   20.891   21.429
+ gspace_mixing                       39  6.0    0.701    0.900   15.226   15.226
+ multiply_cannon                  23619 11.0    1.198    1.274   13.515   15.063
+ sum_up_and_integrate                41  9.0    0.002    0.003   14.139   14.169
+ integrate_v_rspace                  82 10.0    0.011    0.011   13.836   13.997
+ potential_pw2rs                     82 11.0    0.018    0.020   13.543   13.687
+ multiply_cannon_loop             23619 12.0    0.406    0.432   10.217   11.784
+ mp_waitall_1                    948148 14.3    7.786   10.107    7.786   10.107
+ xc_functional_eval                  40 12.0    0.009    0.018    9.205    9.417
+ pbe_lsd_eval                        40 13.0    9.196    9.416    9.196    9.416
+ hfx_ks_matrix                       41  9.0    0.007    0.009    7.777    7.794
+ integrate_four_center               41 10.0    0.066    0.084    7.767    7.786
+ make_m2s                         47238 11.0    0.217    0.232    6.883    7.313
+ multiply_cannon_metrocomm3       94476 13.0    0.153    0.159    4.744    7.205
+ make_images                      47238 12.0    0.640    0.682    6.476    6.908
+ broyden_mixing                      39  7.0    4.572    6.615    6.128    6.720
+ mp_sync                            472 11.6    2.068    5.854    2.068    5.854
+ integrate_four_center_main          41 11.0    0.006    0.008    3.777    5.666
+ integrate_four_center_bin         5207 12.0    3.771    5.661    3.771    5.661
+ qs_energies_properties               1  4.0    0.002    0.002    5.502    5.502
+ post_scf_bandstructure               1  5.0    0.003    0.003    5.499    5.499
+ run_gw                               1  6.0    0.001    0.001    5.433    5.442
+ mp_sum_d                           829  5.0    2.614    5.381    2.614    5.381
+ pw_gather_p                        652 12.5    3.804    5.166    3.804    5.166
+ multiply_cannon_multrec          94476 13.0    3.073    4.923    3.177    5.045
+ transfer_pw2rs                     330 12.0    0.004    0.005    4.677    4.685
+ mp_sum_l                         71569 11.0    3.188    4.667    3.188    4.667
+ pw_scatter_p                       767 13.0    3.599    4.580    3.599    4.580
+ fft_wrap_pw1pw2_90                 164 11.5    0.045    0.059    3.456    4.529
+ transfer_rs2pw                     330  9.0    0.006    0.007    4.084    4.438
+ mp_waitany                        2016 12.4    2.685    4.108    2.685    4.108
+ gw_calc_ri_rs_non_periodic           1  7.0    0.003    0.004    4.023    4.039
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 3
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-19 02:43:39.074
+ ***** ** ***  *** **   PROGRAM RAN ON                                  n2login5
+ **    ****   ******    PROGRAM RAN BY                                  <user>
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1183229
+  **** **  *******  **  PROGRAM STOPPED IN <run_dir>
+                                           /73_rtbse_andrea/0004_evgw0_open_shel
+                                           l_bse/O2_RTRS_evgw0

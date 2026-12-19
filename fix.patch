@@ -1,0 +1,154 @@
+From 29fcca92cf52fb23f695c1d41d056e8cddf78995 Mon Sep 17 00:00:00 2001
+From: Jan Wilhelm <jan.wilhelm@ur.de>
+Date: Sat, 19 Dec 2026 02:28:17 +0100
+Subject: [PATCH] Old BSE: sum the static screening over both spins also for
+ evGW0
+
+With SELF_CONSISTENCY EVGW0 the open-shell BSE screened W from the beta spin only, which gave excitation energies up to 1.7 eV too low.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/rpa_main.F                                | 11 +--
+ .../QS/regtest-bse/ABBA_H2_PBE_UKS_evGW0.inp  | 78 +++++++++++++++++++
+ tests/QS/regtest-bse/TEST_FILES.toml          |  4 +
+ 3 files changed, 84 insertions(+), 9 deletions(-)
+ create mode 100644 tests/QS/regtest-bse/ABBA_H2_PBE_UKS_evGW0.inp
+
+diff --git a/src/rpa_main.F b/src/rpa_main.F
+index 28bdcee86b..e6d44c7639 100644
+--- a/src/rpa_main.F
++++ b/src/rpa_main.F
+@@ -1545,13 +1545,6 @@ CONTAINS
+                                   fm_mat_Q_gemm(ispin), do_bse, fm_mat_Q_static_bse_gemm, dgemm_counter, &
+                                   num_integ_points, count_ev_sc_GW)
+                END DO
+-
+-               ! For SOS-MP2 we need both matrices separately
+-               IF (.NOT. do_ri_sos_laplace_mp2) THEN
+-               DO ispin = 2, nspins
+-                  CALL cp_fm_scale_and_add(alpha=1.0_dp, matrix_a=fm_mat_Q(1), beta=1.0_dp, matrix_b=fm_mat_Q(ispin))
+-               END DO
+-               END IF
+                ELSE
+                DO ispin = 1, nspins
+                   CALL calc_mat_Q(fm_mat_S(ispin), do_ri_sos_laplace_mp2, first_cycle, virtual(ispin), &
+@@ -1560,6 +1553,8 @@ CONTAINS
+                                   fm_mat_Q_gemm(ispin), do_bse, fm_mat_Q_static_bse_gemm, dgemm_counter, &
+                                   num_integ_points, count_ev_sc_GW)
+                END DO
++               END IF
++
+                ! For open-shell BSE: the static screened-Coulomb polarizability is the
+                ! sum over both spin channels. calc_mat_Q overwrites fm_mat_Q_static_bse_gemm
+                ! per spin, so rebuild it here as the explicit spin sum at omega=0.
+@@ -1579,8 +1574,6 @@ CONTAINS
+                END DO
+                END IF
+ 
+-               END IF
+-
+             END IF ! im time
+ 
+             ! Calculate RPA exchange energy correction
+diff --git a/tests/QS/regtest-bse/ABBA_H2_PBE_UKS_evGW0.inp b/tests/QS/regtest-bse/ABBA_H2_PBE_UKS_evGW0.inp
+new file mode 100644
+index 0000000000..e2ae3838d7
+--- /dev/null
++++ b/tests/QS/regtest-bse/ABBA_H2_PBE_UKS_evGW0.inp
+@@ -0,0 +1,78 @@
++&GLOBAL
++  PRINT_LEVEL MEDIUM
++  PROJECT ABBA_H2_PBE_UKS_evGW0
++  RUN_TYPE ENERGY
++  &TIMINGS
++    THRESHOLD 0.01
++  &END TIMINGS
++&END GLOBAL
++
++&FORCE_EVAL
++  METHOD Quickstep
++  &DFT
++    BASIS_SET_FILE_NAME BASIS_DIFFUSE
++    LSD
++    MULTIPLICITY 1
++    POTENTIAL_FILE_NAME POTENTIAL
++    &MGRID
++      CUTOFF 300
++      REL_CUTOFF 30
++    &END MGRID
++    &POISSON
++      PERIODIC NONE
++      PSOLVER MULTIPOLE
++    &END POISSON
++    &PRINT
++      &MO
++        ENERGIES T
++      &END MO
++    &END PRINT
++    &QS
++      METHOD GAPW
++    &END QS
++    &SCF
++      EPS_SCF 1.0E-6
++      MAX_SCF 200
++      SCF_GUESS ATOMIC
++    &END SCF
++    &XC
++      &WF_CORRELATION
++        &RI_RPA
++          &GW
++            SELF_CONSISTENCY EVGW0
++            &BSE
++              ENERGY_CUTOFF_EMPTY 60
++              NUM_PRINT_EXC -1
++              TDA OFF
++            &END BSE
++          &END GW
++        &END RI_RPA
++      &END WF_CORRELATION
++      &XC_FUNCTIONAL PBE
++      &END XC_FUNCTIONAL
++    &END XC
++  &END DFT
++  &SUBSYS
++    &CELL
++      ABC 6 6 6
++      PERIODIC NONE
++    &END CELL
++    &COORD
++      H  0 0.0 0.0
++      H  0 0.0 0.74144
++    &END COORD
++    &KIND H
++      BASIS_SET def2-SVP-custom-diffuse
++      BASIS_SET RI_AUX def2-SVP-RIFIT-custom
++      POTENTIAL ALL
++    &END KIND
++    &PRINT
++      &ATOMIC_COORDINATES ON
++      &END ATOMIC_COORDINATES
++    &END PRINT
++    &TOPOLOGY
++      &CENTER_COORDINATES
++      &END CENTER_COORDINATES
++    &END TOPOLOGY
++  &END SUBSYS
++&END FORCE_EVAL
+diff --git a/tests/QS/regtest-bse/TEST_FILES.toml b/tests/QS/regtest-bse/TEST_FILES.toml
+index e7021d255a..9dfb9e2070 100644
+--- a/tests/QS/regtest-bse/TEST_FILES.toml
++++ b/tests/QS/regtest-bse/TEST_FILES.toml
+@@ -78,6 +78,10 @@
+   {matcher = "BSE_osc_str_n2_UKS_ABBA", tol = 7e-02, ref = 0.589},
+   {matcher = "BSE_ampl_n2_UKS_ABBA", tol = 7e-02, ref = 0.7132}
+ ]
++"ABBA_H2_PBE_UKS_evGW0.inp"               = [
++  {matcher = "BSE_1st_excit_ener_UKS_ABBA", tol = 2e-05, ref = 10.8464},
++  {matcher = "BSE_2nd_excit_ener_UKS_ABBA", tol = 2e-05, ref = 16.1211}
++]
+ "TDA_O2_PBE_UKS_G0W0.inp"                 = [
+   {matcher = "BSE_1st_excit_ener_UKS", tol = 1e-03, ref = 5.6071},
+   {matcher = "BSE_2nd_excit_ener_UKS", tol = 1e-03, ref = 5.6071}
+-- 
+2.52.0
+
